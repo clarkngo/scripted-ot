@@ -15,6 +15,7 @@ Live at: **https://clarkngo.github.io/scripted-ot/**
 - [`assets/style.css`](assets/style.css) — shared stylesheet with a light/dark theme (toggle in the header, persisted per-browser).
 - [`assets/theme.js`](assets/theme.js) — drives the theme toggle.
 - [`assets/section-nav.js`](assets/section-nav.js) — highlights the current section in each module's section menu.
+- [`assets/github-stars.js`](assets/github-stars.js) — fills in the GitHub star count in the header (cached for an hour per browser).
 - [`assets/comics/`](assets/comics/) — original four-panel comic strips illustrating each module's scene and its real-world counterpart (not frames from the source film/show).
 
 No build step, no dependencies, no backend — it's plain HTML/CSS/JS.
