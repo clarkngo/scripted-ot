@@ -674,3 +674,119 @@ ol.runbook li::before {
 .comic-figure .visual-caption {
   margin-top: 0.65rem;
 }
+
+/* ---------- Module section menu ---------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+section.block { scroll-margin-top: 1rem; }
+
+.section-nav {
+  margin: -0.75rem 0 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.section-nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.section-nav a {
+  display: block;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.7rem;
+  text-decoration: none;
+}
+
+.section-nav a:hover { color: var(--text); border-color: var(--green); }
+.section-nav .n { color: var(--green); margin-right: 0.25rem; }
+.section-nav a[aria-current] { color: var(--heading); border-color: var(--green); }
+
+/* Wide screens: the menu moves into the empty left margin and follows the reader. */
+@media (min-width: 1340px) {
+  .section-nav {
+    position: fixed;
+    top: 7rem;
+    left: calc(50% - var(--max-width) / 2 - 190px);
+    width: 170px;
+    margin: 0;
+  }
+  .section-nav ol { flex-direction: column; gap: 0.15rem; }
+  .section-nav a {
+    border: none;
+    border-left: 2px solid var(--border);
+    background: none;
+    border-radius: 0;
+    padding: 0.4rem 0.75rem;
+  }
+  .section-nav a[aria-current] {
+    border-left-color: var(--green);
+    background: var(--bg-panel);
+  }
+}
+
+/* ---------- Previous / next module ---------- */
+.module-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.module-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.module-pager a:hover { border-color: var(--green); text-decoration: none; }
+.module-pager .next { text-align: right; }
+.module-pager .dir {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.module-pager .name { color: var(--heading); font-weight: 600; font-size: 1.05rem; }
+.module-pager a:hover .name { color: var(--amber-bright); }
+
+@media (max-width: 520px) {
+  .module-pager { grid-template-columns: 1fr; }
+}
+
+/* ---------- CISA table: stacked cards on phones ---------- */
+@media (max-width: 640px) {
+  .table-scroll:has(.cisa-table) { overflow: visible; }
+  .cisa-table thead { display: none; }
+  .cisa-table, .cisa-table tbody, .cisa-table tr, .cisa-table td { display: block; width: 100%; }
+  .cisa-table tr { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+  .cisa-table tr:last-child { border-bottom: none; }
+  .cisa-table td { padding: 0; border: none; }
+  .cisa-table td:first-child { font-weight: 600; font-size: 1rem; margin-bottom: 0.35rem; }
+  .cisa-table td:nth-child(2) {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--green);
+    margin-bottom: 0.35rem;
+  }
+  .cisa-table td:nth-child(3) { color: var(--text-dim); }
+}

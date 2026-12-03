@@ -14,6 +14,7 @@ Live at: **https://clarkngo.github.io/scripted-ot/**
 - [`modules/`](modules/) — one HTML page per module (Chernobyl, The China Syndrome, Jurassic Park, Live Free or Die Hard, Mr. Robot, Battlestar Galactica, The Italian Job, Apollo 13, Deepwater Horizon, The Pitt).
 - [`assets/style.css`](assets/style.css) — shared stylesheet with a light/dark theme (toggle in the header, persisted per-browser).
 - [`assets/theme.js`](assets/theme.js) — drives the theme toggle.
+- [`assets/section-nav.js`](assets/section-nav.js) — highlights the current section in each module's section menu.
 - [`assets/comics/`](assets/comics/) — original four-panel comic strips illustrating each module's scene and its real-world counterpart (not frames from the source film/show).
 
 No build step, no dependencies, no backend — it's plain HTML/CSS/JS.

@@ -31,62 +31,7 @@
     <span>Domains: Nuclear, Power Generation, Water, Building Automation, Oil &amp; Gas, Aerospace, Maritime Defense, Traffic Control, Healthcare Facilities</span>
   </div>
 
-  <div class="section-heading">National Critical Infrastructure Alignment</div>
-  <div class="section-sub">Every module maps to a sector CISA designates under Presidential Policy Directive 21 as vital to U.S. national security, economic stability, and public health and safety — these are not hypothetical systems.</div>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr><th>Module</th><th>CISA sector</th><th>What's at stake nationally</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><a href="modules/01-chernobyl.html">01 — Chernobyl</a></td><td>Nuclear Reactors, Materials &amp; Waste</td><td>Reactor safety-interlock integrity at the ~94 commercial reactors supplying roughly 18% of U.S. electricity.</td></tr>
-        <tr><td><a href="modules/02-china-syndrome.html">02 — China Syndrome</a></td><td>Nuclear Reactors, Materials &amp; Waste</td><td>Operator trust in instrumentation during a reactor safety event.</td></tr>
-        <tr><td><a href="modules/03-jurassic-park.html">03 — Jurassic Park</a></td><td>Commercial Facilities</td><td>Physical-access and perimeter-control systems shared by stadiums, campuses, and other high-occupancy sites.</td></tr>
-        <tr><td><a href="modules/04-die-hard-4.html">04 — Live Free or Die Hard</a></td><td>Energy</td><td>Grid and pipeline SCADA — the same class of system behind the 2021 Colonial Pipeline shutdown.</td></tr>
-        <tr><td><a href="modules/05-mr-robot.html">05 — Mr. Robot</a></td><td>Information Technology</td><td>Building-automation exploitation at the data centers hosting federal and commercial IT workloads.</td></tr>
-        <tr><td><a href="modules/06-battlestar-galactica.html">06 — Battlestar Galactica</a></td><td>Defense Industrial Base</td><td>Air-gap assumptions and supply-chain integrity in defense and maritime platforms.</td></tr>
-        <tr><td><a href="modules/07-italian-job.html">07 — The Italian Job</a></td><td>Transportation Systems</td><td>Master-station traffic control behind metro-area signal networks.</td></tr>
-        <tr><td><a href="modules/08-apollo-13.html">08 — Apollo 13</a></td><td>Defense Industrial Base</td><td>Constrained-power sequencing logic shared by spacecraft, satellites, and defense microgrids.</td></tr>
-        <tr><td><a href="modules/09-deepwater-horizon.html">09 — Deepwater Horizon</a></td><td>Energy</td><td>Offshore drilling SIS/ESD layers protecting U.S. Gulf of Mexico production.</td></tr>
-        <tr><td><a href="modules/10-the-pitt.html">10 — The Pitt</a></td><td>Healthcare &amp; Public Health</td><td>Hospital building automation and medical-gas failover that keep critical-care floors running.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="note">CISA designates 16 critical infrastructure sectors under PPD-21 as systems "so vital to the United States that their incapacitation or destruction would have a debilitating effect on security, national economic security, or national public health or safety." ScriptedOT currently spans seven of them.</div>
-
-  <div class="section-heading">How a module works</div>
-  <div class="section-sub">Every module follows the same four-part structure, moving from fiction to field-verified fact — each one opens with an original four-panel comic strip of the film or TV scene.</div>
-  <div class="how-it-works">
-    <div class="how-step">
-      <span class="step-num">01 — The Script</span>
-      <div class="step-title">Cinematic Anchor</div>
-      <div class="step-desc">A high-tension scene told as a four-panel comic, plus dialogue and character→role mapping onto real control-room and plant-floor roles.</div>
-    </div>
-    <div class="how-step">
-      <span class="step-num">02 — Theory</span>
-      <div class="step-title">ICS Architecture</div>
-      <div class="step-desc">The scenario broken down by Purdue Model level, with the protocols and control logic actually in play.</div>
-    </div>
-    <div class="how-step">
-      <span class="step-num">03 — The Plant</span>
-      <div class="step-title">Empirical Grounding</div>
-      <div class="step-desc">A four-panel comic of the real incident, plus a documented case, cinematic-vs-reality matrix, and formal root-cause classification.</div>
-    </div>
-    <div class="how-step">
-      <span class="step-num">04 — Runbook</span>
-      <div class="step-title">Countermeasures</div>
-      <div class="step-desc">Telemetry envelopes, a step-by-step mitigation/recovery protocol, and the applicable ISA/IEC/NIST clauses.</div>
-    </div>
-  </div>
-
-  <div class="scene-visual how-comic">
-    <figure class="comic-figure">
-      <img class="comic-img" src="assets/comics/how-it-works.png" alt="Four-panel comic of how a ScriptedOT module works" width="1600" height="900" loading="lazy">
-      <figcaption class="visual-caption">COMIC · How every ScriptedOT module moves from fiction → field fact</figcaption>
-    </figure>
-  </div>
-
-  <div class="section-heading">Modules</div>
+  <div class="section-heading" id="modules">Modules</div>
   <div class="section-sub">Ten scenes, ten domains, ten real incidents.</div>
   <div class="module-grid">
 
@@ -161,6 +106,61 @@
     </div>
 
   </div>
+
+  <div class="section-heading">How a module works</div>
+  <div class="section-sub">Every module follows the same four-part structure, moving from fiction to field-verified fact — each one opens with an original four-panel comic strip of the film or TV scene.</div>
+  <div class="how-it-works">
+    <div class="how-step">
+      <span class="step-num">01 — The Script</span>
+      <div class="step-title">Cinematic Anchor</div>
+      <div class="step-desc">A high-tension scene told as a four-panel comic, plus dialogue and character→role mapping onto real control-room and plant-floor roles.</div>
+    </div>
+    <div class="how-step">
+      <span class="step-num">02 — Theory</span>
+      <div class="step-title">ICS Architecture</div>
+      <div class="step-desc">The scenario broken down by Purdue Model level, with the protocols and control logic actually in play.</div>
+    </div>
+    <div class="how-step">
+      <span class="step-num">03 — The Plant</span>
+      <div class="step-title">Empirical Grounding</div>
+      <div class="step-desc">A four-panel comic of the real incident, plus a documented case, cinematic-vs-reality matrix, and formal root-cause classification.</div>
+    </div>
+    <div class="how-step">
+      <span class="step-num">04 — Runbook</span>
+      <div class="step-title">Countermeasures</div>
+      <div class="step-desc">Telemetry envelopes, a step-by-step mitigation/recovery protocol, and the applicable ISA/IEC/NIST clauses.</div>
+    </div>
+  </div>
+
+  <div class="scene-visual how-comic">
+    <figure class="comic-figure">
+      <img class="comic-img" src="assets/comics/how-it-works.png" alt="Four-panel comic of how a ScriptedOT module works" width="1600" height="900" loading="lazy">
+      <figcaption class="visual-caption">COMIC · How every ScriptedOT module moves from fiction → field fact</figcaption>
+    </figure>
+  </div>
+
+  <div class="section-heading">National Critical Infrastructure Alignment</div>
+  <div class="section-sub">Every module maps to a sector CISA designates under Presidential Policy Directive 21 as vital to U.S. national security, economic stability, and public health and safety — these are not hypothetical systems.</div>
+  <div class="table-scroll">
+    <table class="cisa-table">
+      <thead>
+        <tr><th>Module</th><th>CISA sector</th><th>What's at stake nationally</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="modules/01-chernobyl.html">01 — Chernobyl</a></td><td>Nuclear Reactors, Materials &amp; Waste</td><td>Reactor safety-interlock integrity at the ~94 commercial reactors supplying roughly 18% of U.S. electricity.</td></tr>
+        <tr><td><a href="modules/02-china-syndrome.html">02 — China Syndrome</a></td><td>Nuclear Reactors, Materials &amp; Waste</td><td>Operator trust in instrumentation during a reactor safety event.</td></tr>
+        <tr><td><a href="modules/03-jurassic-park.html">03 — Jurassic Park</a></td><td>Commercial Facilities</td><td>Physical-access and perimeter-control systems shared by stadiums, campuses, and other high-occupancy sites.</td></tr>
+        <tr><td><a href="modules/04-die-hard-4.html">04 — Live Free or Die Hard</a></td><td>Energy</td><td>Grid and pipeline SCADA — the same class of system behind the 2021 Colonial Pipeline shutdown.</td></tr>
+        <tr><td><a href="modules/05-mr-robot.html">05 — Mr. Robot</a></td><td>Information Technology</td><td>Building-automation exploitation at the data centers hosting federal and commercial IT workloads.</td></tr>
+        <tr><td><a href="modules/06-battlestar-galactica.html">06 — Battlestar Galactica</a></td><td>Defense Industrial Base</td><td>Air-gap assumptions and supply-chain integrity in defense and maritime platforms.</td></tr>
+        <tr><td><a href="modules/07-italian-job.html">07 — The Italian Job</a></td><td>Transportation Systems</td><td>Master-station traffic control behind metro-area signal networks.</td></tr>
+        <tr><td><a href="modules/08-apollo-13.html">08 — Apollo 13</a></td><td>Defense Industrial Base</td><td>Constrained-power sequencing logic shared by spacecraft, satellites, and defense microgrids.</td></tr>
+        <tr><td><a href="modules/09-deepwater-horizon.html">09 — Deepwater Horizon</a></td><td>Energy</td><td>Offshore drilling SIS/ESD layers protecting U.S. Gulf of Mexico production.</td></tr>
+        <tr><td><a href="modules/10-the-pitt.html">10 — The Pitt</a></td><td>Healthcare &amp; Public Health</td><td>Hospital building automation and medical-gas failover that keep critical-care floors running.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">CISA designates 16 critical infrastructure sectors under PPD-21 as systems "so vital to the United States that their incapacitation or destruction would have a debilitating effect on security, national economic security, or national public health or safety." ScriptedOT currently spans seven of them.</div>
 </main>
 
 <footer class="site-footer">
