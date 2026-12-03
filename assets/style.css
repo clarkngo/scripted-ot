@@ -822,3 +822,25 @@ section.block { scroll-margin-top: 1rem; }
 .gh-count[hidden] { display: none; }
 
 .gh-star { width: 0.85em; height: 0.85em; fill: #e3a72f; }
+
+/* ---------- Comic thumbnails on homepage module cards ---------- */
+.module-card .thumb {
+  display: block;
+  margin: -1.1rem -1.25rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.module-card .thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 366;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+.module-card.live:hover .thumb img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  .module-card .thumb img { transition: none; }
+  .module-card.live:hover .thumb img { transform: none; }
+}
