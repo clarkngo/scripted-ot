@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching pack: Module 03, Jurassic Park and Maroochy | ScriptedOT</title>
+<meta name="description" content="Instructor teaching pack for ScriptedOT Module 03: outcomes, standards alignment, lesson plan, activity, check, and rubric.">
+<script>(function(){try{var t=localStorage.getItem('scriptedot-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg:#fff; --bg-panel:#fff; --bg-panel-raised:#fff; --text:#111; --text-dim:#333; --text-faint:#555; --heading:#000; --border:#999; --border-bright:#777; --amber:#333; --amber-bright:#222; --green:#222; --blue:#222; }
+  .site-header, .site-footer nav { display:none; }
+  body { font-size:11pt; }
+  tr, li { break-inside:avoid; }
+  h2, h3, .section-label { break-after:avoid; }
+  .block { border:0; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">ScriptedOT <span>// teaching pack</span></div>
+    <nav class="site-nav">
+      <a href="../index.html">Index</a>
+      <a href="../modules/03-jurassic-park.html">Module 03</a>
+      <button id="theme-toggle" type="button">🌙 Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1><span class="module-num">Teaching pack · Module 03</span> Jurassic Park and Maroochy</h1>
+    <p class="subtitle">An insider, unauthenticated commands, and a restart nobody verified.</p>
+  </div>
+<section class="block">
+<div class="section-label">01</div>
+<h2 class="section-title">At a glance</h2>
+<div class="table-scroll"><table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Time</td><td>50 minutes, plus about 15 minutes of reading beforehand (Part 01 of the module only)</td></tr><tr><td>Level</td><td>Introductory. Students should know what a network and a sensor are</td></tr><tr><td>Materials</td><td>The module page, this pack, paper or a whiteboard</td></tr><tr><td>Real case</td><td>Maroochy Shire sewage control system, Queensland, Australia, 2000</td></tr><tr><td>Sector</td><td>Water and Wastewater Systems</td></tr></tbody></table></div>
+</section>
+<section class="block">
+<div class="section-label">02</div>
+<h2 class="section-title">Learning outcomes</h2>
+<p>After this session a student can:</p><ol><li><strong>Place</strong> the components of a remote pumping system at Purdue Model levels.</li><li><strong>Compare</strong> the film's sabotage with the documented Maroochy attack.</li><li><strong>Identify</strong> suspicious messages in a control-system log and give evidence for each.</li><li><strong>Design</strong> zones, conduits, and command rules that would have limited the attack.</li><li><strong>Explain</strong> why a restart needs a check of real equipment state.</li></ol>
+</section>
+<section class="block">
+<div class="section-label">03</div>
+<h2 class="section-title">Standards and curriculum alignment</h2>
+<h3 class="sub">NICE Framework: <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/operational-technology-ot-cybersecurity-engineering">OT Cybersecurity Engineering (DD-WRL-009)</a></h3><div class="table-scroll"><table><thead><tr><th>ID</th><th>Statement</th><th>Where students meet it</th></tr></thead><tbody><tr><td>K1293</td><td>Knowledge of Purdue Model levels</td><td>Outcome 1, activity step 3</td></tr><tr><td>K1301</td><td>Knowledge of cyber incidents impacting OT</td><td>Film versus Maroochy comparison</td></tr><tr><td>K1289</td><td>Knowledge of control system environment risks, threats, and vulnerabilities</td><td>Insider and unauthenticated radio discussion</td></tr><tr><td>K1300</td><td>Knowledge of control system network architectures</td><td>Zone and conduit drawing</td></tr><tr><td>T2045</td><td>Assign networked engineering assets to security zones</td><td>Activity step 3</td></tr><tr><td>S0948</td><td>Skill in performing zone conduit requirement analysis</td><td>Activity step 3</td></tr><tr><td>S0939</td><td>Skill in performing event analysis</td><td>Activity steps 1 and 2</td></tr></tbody></table></div><h3 class="sub">Where it fits in the <a href="https://sands-mvcc.github.io/ot/">12-lesson OT workshop</a></h3><div class="table-scroll"><table><thead><tr><th>Workshop lesson</th><th>How this module supports it</th></tr></thead><tbody><tr><td>2: IT/OT security principles</td><td>Purdue levels, zones, and conduits applied to one system</td></tr><tr><td>6: The OT threat landscape</td><td>Deepens the Maroochy case that the lesson introduces</td></tr><tr><td>7: Vulnerabilities and countermeasures</td><td>Segmentation and compensating controls</td></tr><tr><td>10: Access control and identity management</td><td>Removing access when someone leaves; who may command what</td></tr><tr><td>11: Monitoring, detection, and incident response</td><td>Log review and alarms that are themselves tampered with</td></tr></tbody></table></div><p class="note">These mappings are the author's suggestions. NIST, CISA, and the workshop author have not reviewed or endorsed them.</p>
+</section>
+<section class="block">
+<div class="section-label">04</div>
+<h2 class="section-title">50-minute lesson plan</h2>
+<div class="table-scroll"><table><thead><tr><th>Minutes</th><th>Activity</th></tr></thead><tbody><tr><td>0 to 5</td><td>Show the scene comic. Ask: "What would you check first?" Collect answers without comment.</td></tr><tr><td>5 to 10</td><td>Five-question check, before (section 06).</td></tr><tr><td>10 to 18</td><td>Groups place the park's components at Purdue levels, then compare with Part 02.</td></tr><tr><td>18 to 25</td><td>Pairs predict how the real case differs from the film, then read Part 03.</td></tr><tr><td>25 to 40</td><td>Log and zoning activity (section 05).</td></tr><tr><td>40 to 45</td><td>Same five-question check, after.</td></tr><tr><td>45 to 50</td><td>Exit ticket: "One thing my control system should never obey without checking is ___."</td></tr></tbody></table></div>
+</section>
+<section class="block">
+<div class="section-label">05</div>
+<h2 class="section-title">Activity: which messages should the system have rejected?</h2>
+<p><strong>This log is invented for class use. It is not from the Maroochy incident.</strong> The network has one central computer and pumping stations numbered 1 to 12. Stations report to the central computer and do not command each other.</p><div class="table-scroll"><table><thead><tr><th>#</th><th>Time</th><th>Source</th><th>Target</th><th>Message</th><th>Work order</th></tr></thead><tbody><tr><td>1</td><td>02:10</td><td>Central computer</td><td>Station 7</td><td>Start pump 2 (tank level high)</td><td>None (automatic control)</td></tr><tr><td>2</td><td>02:14</td><td>Station 4</td><td>Station 9</td><td>Stop pump 1</td><td>None</td></tr><tr><td>3</td><td>02:15</td><td>Station 4</td><td>Station 9</td><td>Turn alarm reporting off</td><td>None</td></tr><tr><td>4</td><td>09:30</td><td>Field laptop, technician signed in</td><td>Station 3</td><td>Change level setpoint</td><td>WO-118, approved</td></tr><tr><td>5</td><td>23:52</td><td>Station 14</td><td>Central computer</td><td>Station 9 status: normal</td><td>None</td></tr><tr><td>6</td><td>11:05</td><td>Central computer</td><td>Station 9</td><td>Read tank level</td><td>None (routine poll)</td></tr></tbody></table></div><h3 class="sub">Student tasks</h3><ol><li>Mark each row legitimate or suspicious, and write the evidence.</li><li>For each suspicious row, name one control that would have blocked it or raised an alarm.</li><li>Draw zones for the central computer, the stations, and technician laptops. Draw the conduits between them and write the rule for each.</li><li>Row 4 has a work order. Say what else you would want before accepting it.</li></ol>
+</section>
+<section class="block">
+<div class="section-label">06</div>
+<h2 class="section-title">Five-question check (give before and after)</h2>
+<ol><li><p>Who was Vitek Boden to the council whose sewage system he attacked?</p><ol type="a"><li>A current council operator</li><li>A former employee of the firm that installed the system</li><li>An unknown foreign group</li><li>A software vendor pushing an update</li></ol></li><li><p>Why was the attack hard to recognize at first?</p><ol type="a"><li>The faults looked like ordinary equipment or communication problems</li><li>The pumps were disconnected from the control system</li><li>No one monitored the pumping stations</li><li>The spill happened all at once at night</li></ol></li><li><p>Which control most directly stops a command sent from an unauthorized radio?</p><ol type="a"><li>A stronger perimeter fence</li><li>Antivirus software on office PCs</li><li>Authenticating the source of every command</li><li>A longer password policy for email</li></ol></li><li><p>At which Purdue level do a pump motor and a tank level sensor sit?</p><ol type="a"><li>Level 3</li><li>Level 2</li><li>Level 1</li><li>Level 0</li></ol></li><li><p>A control system restarts after an unexpected outage. What should happen before normal operation resumes?</p><ol type="a"><li>Nothing, if the console shows OK</li><li>Verify the actual state of each safety-critical system</li><li>Turn off the alarms until it settles</li><li>Restore guest and office services first</li></ol></li></ol><p class="note">Record only the class scores. Do not collect names.</p>
+</section>
+<section class="block">
+<div class="section-label">07</div>
+<h2 class="section-title">Rubric</h2>
+<div class="table-scroll"><table><thead><tr><th>Criterion</th><th>Developing</th><th>Proficient</th></tr></thead><tbody><tr><td>Purdue placement</td><td>Some components misplaced</td><td>All placed, with a reason for each</td></tr><tr><td>Evidence</td><td>Labels rows without reasons</td><td>Cites source, message type, and context for each row</td></tr><tr><td>Controls</td><td>Lists generic controls</td><td>Matches each control to the message it stops</td></tr><tr><td>Zones and conduits</td><td>Boxes without rules</td><td>Every conduit has a stated rule; least privilege applied</td></tr></tbody></table></div>
+</section>
+<section class="block">
+<div class="section-label">08</div>
+<h2 class="section-title">Safety and responsible use</h2>
+<ul><li>Defensive scope only: students analyze and design protections. Nobody sends commands, scans networks, or probes any real system.</li><li>This is a paper exercise. No plant, lab rig, or campus system is touched.</li><li>It is not a substitute for site safety procedures.</li><li>Transmitting on radio systems you are not licensed or authorized to use is illegal.</li><li>Treat the case as a lesson in defense. The person responsible was prosecuted and jailed.</li></ul>
+</section>
+<section class="block">
+<div class="section-label">09</div>
+<h2 class="section-title">Instructor answer key</h2>
+<p class="note">This repository is public, so students can find these answers. Change the log or the question order if the check counts toward a grade.</p><details><summary>Show answers</summary><h3 class="sub">Activity</h3><div class="table-scroll"><table><thead><tr><th>Row</th><th>Verdict</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td>Legitimate</td><td>The central computer responding to tank level is normal automatic control.</td></tr><tr><td>2</td><td>Suspicious</td><td>A station is commanding another station, which this design never allows. Control: allow commands only from the central computer.</td></tr><tr><td>3</td><td>Suspicious</td><td>Same source problem, and it disables alarm reporting. Control: any alarm disable needs approval and raises its own alert.</td></tr><tr><td>4</td><td>Probably legitimate</td><td>A named technician and an approved work order. Also confirm the device is registered and the login is current. A work order is not authentication.</td></tr><tr><td>5</td><td>Suspicious</td><td>Station 14 does not exist, so this is false data. Control: authenticate devices and reject unknown addresses.</td></tr><tr><td>6</td><td>Legitimate</td><td>A routine read that changes nothing.</td></tr></tbody></table></div><h3 class="sub">Five-question check</h3><ol><li><strong>b.</strong> He had worked for Hunter Watertech, the installer, and was never a council employee.</li><li><strong>a.</strong> Telling an attack apart from a malfunction took extensive investigation.</li><li><strong>c.</strong> The receiving equipment has to verify who is sending before it obeys.</li><li><strong>d.</strong> Level 0 is the physical process: sensors and actuators.</li><li><strong>b.</strong> A console that reports OK is not proof that field equipment returned to a safe state.</li></ol></details>
+</section>
+<section class="block">
+<div class="section-label">10</div>
+<h2 class="section-title">Sources</h2>
+<ul><li><a href="https://www.acsac.org/2008/program/case-studies/Abrams.pdf">Abrams &amp; Weiss, Maroochy Water Services case study (MITRE, ACSAC 2008)</a></li><li><a href="https://web.mit.edu/smadnick/www/wp/2017-09.pdf">MIT cybersafety analysis of the Maroochy Shire sewage spill</a></li><li><a href="https://niccs.cisa.gov/tools/nice-framework/work-role/operational-technology-ot-cybersecurity-engineering">NICE Framework work role DD-WRL-009 (NICCS)</a></li><li><a href="https://sands-mvcc.github.io/ot/">Teaching Operational Technologies workshop</a></li></ul>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  ScriptedOT teaching pack, CC BY 4.0. Inspired by the <a href="https://sands-mvcc.github.io/ot/">Teaching Operational Technologies</a> faculty development workshop by Dr. John L. Sands. ScriptedOT is a separate project.
+</footer>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>

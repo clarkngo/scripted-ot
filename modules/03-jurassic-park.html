@@ -33,11 +33,13 @@
     <p class="subtitle">Insider threat, an undocumented automation job, and the hazard of a cold restart with no state verification.</p>
   </div>
 
+  <p class="note">Teaching this module? Use the <a href="../packs/03-jurassic-park.html">teaching pack</a>: outcomes, standards alignment, lesson plan, activity, quiz, and rubric.</p>
+
   <dl class="module-facts">
     <div><dt>Focus</dt><dd>Insider Threat &amp; Air-Gap / Network Segmentation Failure</dd></div>
     <div><dt>Source</dt><dd>Jurassic Park (Universal Pictures, 1993)</dd></div>
     <div><dt>Real case</dt><dd>Maroochy Shire Sewage SCADA Sabotage, Queensland, AU, 2000-02 to 2000-04</dd></div>
-    <div><dt>RCA ref</dt><dd>Queensland Government / EPA incident findings; CISA/DHS ICS case studies</dd></div>
+    <div><dt>RCA ref</dt><dd>Abrams &amp; Weiss, Maroochy Water Services case study (MITRE, 2008)</dd></div>
   </dl>
 
   <nav class="section-nav" aria-label="Sections in this module">
@@ -56,17 +58,17 @@
 
     <h3 class="sub">Dialogue Extract</h3>
     <div class="quote-block">
-      "Ah, ah, ah — you didn't say the magic word."
-      <span class="who">— Dennis Nedry, moments before disabling park security systems</span>
+      "Not so fast. You haven't given the right password."
+      <span class="who">— paraphrased from the lockout animation Nedry leaves on the control terminal</span>
     </div>
     <div class="note">
-      The scene: Chief Programmer Dennis Nedry, the park's sole systems administrator, runs a hidden automation job (referred to in the film as whte_rbt.obj) that disables security cameras, phone lines, and every perimeter fence — including the raptor and T-Rex paddocks — simultaneously, to cover a theft of embryos. Chief Engineer Ray Arnold later performs a hard system reboot, which fails to restore the fences to their prior energized state. Comic strip below is an original educational parody of the scene beats — not frames from the film.
+      The scene: Chief Programmer Dennis Nedry, the park's sole systems administrator, runs a hidden automation job (referred to in the film as whte_rbt.obj) that disables security cameras, phone lines, and most perimeter fences, including the T. rex paddock, to cover a theft of embryos. He leaves the raptor fences powered. Chief Engineer Ray Arnold later performs a hard system reboot that trips the breakers, and the fences, the raptor paddock included, stay dead until power is restored by hand. Comic strip below is an original educational parody of the scene beats — not frames from the film.
     </div>
 
     <h3 class="sub">Scene Visual — Comic Strip</h3>
     <div class="scene-visual">
       <figure class="comic-figure">
-        <img class="comic-img" src="../assets/comics/03-jurassic-park.png" alt="Four-panel comic of insider backdoor and failed cold start" width="1600" height="900" loading="lazy">
+        <img class="comic-img" src="../assets/comics/03-jurassic-park.png" alt="Four panels. 1: A programmer says, 'Just running a little script', beside a screen reading whte_rbt.obj. 2: He wags a finger and says, 'You didn't say the magic word.' 3: A camera, fence, and gates switch off. 4: An engineer asks, 'I rebooted everything. Why are the fences still off?' as the console shows every system OK." width="1600" height="900" loading="lazy">
         <figcaption class="visual-caption">COMIC · Hidden script → failed fence restore (original educational strip)</figcaption>
       </figure>
     </div>
@@ -80,7 +82,7 @@
     </ul>
 
     <h3 class="sub">Diegetic Failure Mode</h3>
-    <p>A single insider with unilateral, unreviewed access to the park's control software embeds a hidden job that disables security, communications, and every perimeter safety interlock at once, to mask a data/asset exfiltration. The subsequent hard reboot — performed without any procedure for verifying and manually re-energizing safety-critical systems — restores general functionality but not the fences' prior secure state, and the outage window is enough for physical containment to fail.</p>
+    <p>A single insider with unilateral, unreviewed access to the park's control software embeds a hidden job that disables security, communications, and most perimeter fences at once, to mask a data/asset exfiltration. The subsequent hard reboot — performed without any procedure for verifying and manually re-energizing safety-critical systems — takes down the fences that were still powered and does not bring any of them back. The breakers must be reset by hand, and by then physical containment has failed.</p>
   </section>
 
   <!-- SECTION 2 -->
@@ -124,14 +126,14 @@
     <h3 class="sub">Plant Visual — Comic Strip</h3>
     <div class="scene-visual">
       <figure class="comic-figure">
-        <img class="comic-img" src="../assets/comics/s3-03-jurassic-park.png" alt="Four-panel comic of Maroochy Shire insider SCADA sabotage" width="1600" height="900" loading="lazy">
+        <img class="comic-img" src="../assets/comics/s3-03-jurassic-park.png" alt="Four panels. 1: A former contractor with a radio and laptop says, 'I still know the system.' 2: He says, '46 unauthorized commands.' 3: Sewage pours from two pumping stations into a river park. 4: An investigator reads a case file and says, 'Insider access. No authentication. No failsafe.'" width="1600" height="900" loading="lazy">
         <figcaption class="visual-caption">COMIC · The Plant — Maroochy Shire insider attack (original educational strip)</figcaption>
       </figure>
     </div>
 
 
     <h3 class="sub">Real-World Incident Precedent</h3>
-    <p>The closest documented real-world analog is the Maroochy Shire sewage SCADA sabotage (Queensland, Australia, February–April 2000). Vitek Boden, a former contractor for the SCADA system's installer, used stolen radio equipment and control software — knowledge and access he retained from his prior role — to issue at least 46 unauthorized commands to sewage pumping stations over roughly two months, causing an estimated 800,000 liters of raw sewage to spill into local waterways and parks. It remains one of the most frequently cited real insider-enabled ICS attacks in CISA and DHS case studies precisely because it demonstrates unauthenticated remote command injection by someone with legitimate system knowledge.</p>
+    <p>The closest documented real-world analog is the attack on Maroochy Shire's sewage control system in Queensland, Australia, in 2000. Vitek Boden had worked for Hunter Watertech, the firm that installed the radio-controlled SCADA equipment. He resigned in December 1999, and the shire council then turned down his job application. From 9 February to 23 April 2000 the system suffered a run of faults. On at least 46 occasions Boden sent radio commands to the sewage equipment, and about 800,000 liters of raw sewage ended up in parks, rivers, and the grounds of a hotel. Police stopped him on 23 April with a laptop, a two-way radio, and a control device in his car, and he was convicted in 2001. He never worked for the council he attacked, yet he had an insider's knowledge of its system.</p>
 
     <h3 class="sub">Cinematic vs. Reality Matrix</h3>
     <div class="table-scroll">
@@ -142,23 +144,23 @@
       <tbody>
         <tr>
           <td>Failure Vector</td>
-          <td>A single hidden script execution disables every system at once — cameras, phones, and every fence — as one dramatic kill-switch event.</td>
-          <td>Maroochy: a campaign of at least 46 distinct unauthorized commands issued over roughly two months, not a single simultaneous shutdown.</td>
+          <td>A single hidden script disables cameras, phones, and most fences as one dramatic kill-switch event.</td>
+          <td>Maroochy: radio commands on at least 46 occasions, spread over weeks, not one simultaneous shutdown.</td>
         </tr>
         <tr>
           <td>Time to Impact</td>
-          <td>Security failure and animal breach occur within minutes of the script running.</td>
-          <td>Each Maroochy command caused a localized pump station malfunction within minutes, but the full campaign went undetected for weeks before being traced to deliberate sabotage.</td>
+          <td>Security fails and animals break out within a short time of the script running.</td>
+          <td>The faults ran from 9 February to 23 April 2000. Early events looked like malfunctions, and extensive digital forensics were needed to show they were deliberate.</td>
         </tr>
         <tr>
           <td>Operator Visibility</td>
-          <td>Arnold and Muldoon are unaware anything is wrong until camera feeds freeze and fences show no warning indication.</td>
-          <td>Maroochy operators initially attributed anomalies to equipment or communication faults, taking an extended period to recognize deliberate unauthorized access — the system had no way to distinguish an authorized command from Boden's.</td>
+          <td>The staff do not grasp what has happened until systems are already down.</td>
+          <td>Operators saw anomalies but could not easily tell an attack from a fault. False data was sent, and on 23 April alarms at four pumping stations were disabled.</td>
         </tr>
         <tr>
           <td>Failsafe Behavior</td>
-          <td>A cold reboot restores general system function but not the fences' prior secure, energized state — requiring manual re-energization under time pressure.</td>
-          <td>Maroochy's control system enforced no fail-secure default and no source authentication, meaning any correctly-formatted radio command — legitimate or not — was accepted and executed as if authorized.</td>
+          <td>A hard reboot trips the breakers. The fences, including the raptor paddock left powered until then, stay off until power is restored by hand.</td>
+          <td>There were no cyber security policies or defenses, and nothing authenticated the device that was sending commands.</td>
         </tr>
       </tbody>
     </table>
@@ -166,7 +168,7 @@
 
     <h3 class="sub">Root-Cause Analysis (RCA)</h3>
     <span class="rca-tag">Classification: Network/Cyber (Insider Threat) + Process Design</span>
-    <p>Primary root cause is a network/access-control failure: an unsegmented system with no command-source authentication, combined with a single individual holding unreviewed, unilateral write access to safety-critical logic. A contributing process-design factor is the absence of a fail-secure default — neither the fictional park nor the real Maroochy system was designed to default to a safe state when communication or control was disrupted.</p>
+    <p>Primary root cause is a network/access-control failure: an unsegmented system with no command-source authentication, combined with a single individual holding unreviewed, unilateral write access to safety-critical logic. A contributing factor in the film is the absence of a fail-secure default. At Maroochy it was the absence of any security policy or defense that could tell an attacker's messages from legitimate ones.</p>
   </section>
 
   <!-- SECTION 4 -->
@@ -182,7 +184,7 @@
       </thead>
       <tbody>
         <tr><td>Perimeter fence energization</td><td>Continuously energized, ~10,000V pulsed</td><td>Alarm on any de-energization event with position/status telemetry</td><td>De-energized for the duration of the hidden job's execution, with no logged alarm</td></tr>
-        <tr><td>Pump station status (Maroochy analog)</td><td>Continuous run/alarm status reporting to central SCADA</td><td>Alarm on unexpected pump stoppage or unauthorized setpoint change</td><td>Status suppressed or falsified intermittently across at least 46 separate events over ~2 months</td></tr>
+        <tr><td>Pump station status (Maroochy analog)</td><td>Continuous status reporting to central SCADA</td><td>Alarm on unexpected pump stoppage or unauthorized setpoint change</td><td>False data sent; alarms at four pumping stations disabled on 23 April 2000</td></tr>
       </tbody>
     </table>
     </div>
@@ -192,12 +194,13 @@
       <li><strong>Network segmentation:</strong> isolate physical-security and safety-interlock systems from general site IT/guest networks per the IEC 62443 zone-and-conduit model.</li>
       <li><strong>Privileged access control &amp; code review:</strong> require two-person review and change control for any script or logic change deployed to safety-critical systems — no single individual should hold unilateral write access.</li>
       <li><strong>Fail-secure default state:</strong> design interlocks (fences, gates, locks) to default to their last-known-safe state on any unexpected restart or communication loss, never to "off" by default.</li>
-      <li><strong>Command source authentication:</strong> require authenticated, logged commands to remote field equipment — the specific fix mandated for SCADA radio links following Maroochy.</li>
+      <li><strong>Command source authentication:</strong> require authenticated, logged commands to remote field equipment — the control whose absence let an outside radio be obeyed at Maroochy.</li>
       <li><strong>Cold-start verification procedure:</strong> mandate manual verification of every safety-critical system's state before resuming normal operations after any reboot, rather than assuming restoration.</li>
     </ol>
 
     <h3 class="sub">Standards Reference</h3>
     <div class="std-refs">
+      <div class="std-ref"><span class="clause">Source</span> — <span class="desc"><a href="https://www.acsac.org/2008/program/case-studies/Abrams.pdf" target="_blank" rel="noopener">Abrams &amp; Weiss, Maroochy Water Services case study</a> and <a href="https://web.mit.edu/smadnick/www/wp/2017-09.pdf" target="_blank" rel="noopener">MIT cybersafety analysis of the spill</a>.</span></div>
       <div class="std-ref"><span class="clause">IEC 62443-3-2 (Zone and Conduit Segmentation)</span> — <span class="desc">requires safety-critical systems to be logically and physically isolated from general-purpose IT and guest-facing networks.</span></div>
       <div class="std-ref"><span class="clause">IEC 62443-4-2 (Component Requirements)</span> — <span class="desc">mandates authentication for remote commands to field equipment, directly addressing the unauthenticated radio-command gap exploited at Maroochy Shire.</span></div>
       <div class="std-ref"><span class="clause">ISA-84 / IEC 61511 (fail-safe state design)</span> — <span class="desc">safety-relevant interlocks must default to a defined safe state on loss of control or power, not an undefined or "off" state.</span></div>

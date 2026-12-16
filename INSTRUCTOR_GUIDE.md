@@ -65,6 +65,13 @@ Start with a module that does not require cyber vocabulary, then add ones that d
 
 **Shorter or longer:** for 25 minutes, run the hook, Purdue Model, and runbook only. For 90 minutes, add a second module and a comparison of the two root causes.
 
+## Teaching packs
+
+Two modules have a full pack with learning outcomes, a NICE Framework and workshop lesson mapping, a lesson plan, a paper activity, a five-question check, and a rubric:
+
+- [Module 03, Jurassic Park / Maroochy](packs/03-jurassic-park.html)
+- [Module 08, Apollo 13](packs/08-apollo-13.html)
+
 ## Discussion questions
 
 - What did the people in the scene know, and what could they not see?
@@ -97,6 +104,6 @@ This guide has not yet been validated across institutions, and your experience w
 
 ## Credit and license
 
-ScriptedOT was inspired by the [Teaching Operational Technologies](https://sands-mvcc.github.io/ot/) faculty development workshop. It is a separate project, with its own scene-based format, comics and runbooks.
+ScriptedOT was inspired by the [Teaching Operational Technologies](https://sands-mvcc.github.io/ot/) faculty development workshop by Dr. John L. Sands. It is a separate project, with its own scene-based format, comics and runbooks.
 
 Code is MIT (`LICENSE`). Course content and comics are CC BY 4.0 (`LICENSE-CONTENT`). To credit: "ScriptedOT" by Clark Ngo, CC BY 4.0, https://clarkngo.github.io/scripted-ot/.

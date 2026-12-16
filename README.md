@@ -2,7 +2,7 @@
 
 A static site of ten short training modules that each open with a recognizable film or TV scene, then ground it in a real, documented industrial control system (ICS/OT) incident — Purdue Model breakdown, cinematic-vs-reality matrix, root-cause classification, and an engineering runbook citing ISA/IEC 62443, NIST SP 800-82, ISA-18.2, and related standards.
 
-Every module maps to one of the 16 critical infrastructure sectors CISA designates under Presidential Policy Directive 21 as vital to U.S. national security, economic stability, and public health and safety (see the homepage's "National Critical Infrastructure Alignment" table) — the site currently spans seven of them: Nuclear Reactors/Materials/Waste, Commercial Facilities, Energy, Information Technology, Defense Industrial Base, Transportation Systems, and Healthcare &amp; Public Health.
+Every module maps to one of the 16 critical infrastructure sectors CISA designates under Presidential Policy Directive 21 as vital to U.S. national security, economic stability, and public health and safety (see the homepage's "National Critical Infrastructure Alignment" table) — the site currently spans eight of them: Water and Wastewater Systems, Nuclear Reactors/Materials/Waste, Commercial Facilities, Energy, Information Technology, Defense Industrial Base, Transportation Systems, and Healthcare &amp; Public Health.
 
 Live at: **https://clarkngo.github.io/scripted-ot/**
 
@@ -71,7 +71,7 @@ All dialogue extracts are paraphrased rather than quoted verbatim from the sourc
 
 ## Acknowledgment
 
-ScriptedOT was inspired by the [Teaching Operational Technologies](https://sands-mvcc.github.io/ot/) faculty development workshop. It is a separate project, with its own scene-based format, comics and runbooks.
+ScriptedOT was inspired by the [Teaching Operational Technologies](https://sands-mvcc.github.io/ot/) faculty development workshop by Dr. John L. Sands. It is a separate project, with its own scene-based format, comics and runbooks.
 
 ## License
 

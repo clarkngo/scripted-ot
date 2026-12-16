@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching pack: Module 08, Apollo 13 | ScriptedOT</title>
+<meta name="description" content="Instructor teaching pack for ScriptedOT Module 08: outcomes, standards alignment, lesson plan, activity, check, and rubric.">
+<script>(function(){try{var t=localStorage.getItem('scriptedot-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg:#fff; --bg-panel:#fff; --bg-panel-raised:#fff; --text:#111; --text-dim:#333; --text-faint:#555; --heading:#000; --border:#999; --border-bright:#777; --amber:#333; --amber-bright:#222; --green:#222; --blue:#222; }
+  .site-header, .site-footer nav { display:none; }
+  body { font-size:11pt; }
+  tr, li { break-inside:avoid; }
+  h2, h3, .section-label { break-after:avoid; }
+  .block { border:0; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">ScriptedOT <span>// teaching pack</span></div>
+    <nav class="site-nav">
+      <a href="../index.html">Index</a>
+      <a href="../modules/08-apollo-13.html">Module 08</a>
+      <button id="theme-toggle" type="button">🌙 Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1><span class="module-num">Teaching pack · Module 08</span> Apollo 13</h1>
+    <p class="subtitle">Recovering from a hidden equipment fault under a hard power limit.</p>
+  </div>
+<section class="block">
+<div class="section-label">01</div>
+<h2 class="section-title">At a glance</h2>
+<div class="table-scroll"><table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Time</td><td>50 minutes, plus about 15 minutes of reading beforehand (Part 01 of the module only)</td></tr><tr><td>Level</td><td>Introductory. No cyber vocabulary needed</td></tr><tr><td>Materials</td><td>The module page, this pack, paper</td></tr><tr><td>Real case</td><td>Apollo 13, April 1970</td></tr><tr><td>Use it as</td><td>A first session, before the cyber modules. It is an engineering failure, not an attack</td></tr></tbody></table></div>
+</section>
+<section class="block">
+<div class="section-label">02</div>
+<h2 class="section-title">Learning outcomes</h2>
+<p>After this session a student can:</p><ol><li><strong>Place</strong> spacecraft power components at Purdue Model levels, and say where the analogy is weak.</li><li><strong>Explain</strong> how a latent defect can stay hidden until a routine operation.</li><li><strong>Build</strong> a restore sequence that respects a power limit and load dependencies.</li><li><strong>Distinguish</strong> a safety or engineering failure from a cyber incident.</li></ol>
+</section>
+<section class="block">
+<div class="section-label">03</div>
+<h2 class="section-title">Standards and curriculum alignment</h2>
+<h3 class="sub">NICE Framework: <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/operational-technology-ot-cybersecurity-engineering">OT Cybersecurity Engineering (DD-WRL-009)</a></h3><div class="table-scroll"><table><thead><tr><th>ID</th><th>Statement</th><th>Where students meet it</th></tr></thead><tbody><tr><td>K1293</td><td>Knowledge of Purdue Model levels</td><td>Outcome 1</td></tr><tr><td>K1302</td><td>Knowledge of industry hazards</td><td>Heater and switch failure discussion</td></tr><tr><td>K1304</td><td>Knowledge of operational priorities</td><td>Choosing what to power first</td></tr><tr><td>T1124</td><td>Restore essential system capabilities and business functions after catastrophic failure events</td><td>Power-up activity</td></tr><tr><td>S0942</td><td>Skill in performing system recovery for control system environments</td><td>Power-up activity</td></tr></tbody></table></div><h3 class="sub">Where it fits in the <a href="https://sands-mvcc.github.io/ot/">12-lesson OT workshop</a></h3><div class="table-scroll"><table><thead><tr><th>Workshop lesson</th><th>How this module supports it</th></tr></thead><tbody><tr><td>2: IT/OT security principles</td><td>Why safety and availability come first in OT</td></tr><tr><td>11: Monitoring, detection, and incident response</td><td>Recovery under constraints, and checking a procedure before using it</td></tr></tbody></table></div><p class="note">These mappings are the author's suggestions. NIST, CISA, and the workshop author have not reviewed or endorsed them.</p>
+</section>
+<section class="block">
+<div class="section-label">04</div>
+<h2 class="section-title">50-minute lesson plan</h2>
+<div class="table-scroll"><table><thead><tr><th>Minutes</th><th>Activity</th></tr></thead><tbody><tr><td>0 to 5</td><td>Show the scene comic. Ask: "What would you switch off first?"</td></tr><tr><td>5 to 10</td><td>Five-question check, before (section 06).</td></tr><tr><td>10 to 18</td><td>Groups place components at Purdue levels, then compare with Part 02.</td></tr><tr><td>18 to 25</td><td>Pairs predict how the film differs from the record, then read Part 03.</td></tr><tr><td>25 to 40</td><td>Power-up activity (section 05). Groups check each other's sequences.</td></tr><tr><td>40 to 45</td><td>Same five-question check, after.</td></tr><tr><td>45 to 50</td><td>Exit ticket: "A test or maintenance step could leave a hidden fault when ___."</td></tr></tbody></table></div>
+</section>
+<section class="block">
+<div class="section-label">05</div>
+<h2 class="section-title">Activity: power up on a budget</h2>
+<p><strong>The numbers are invented for class use. They are not Apollo's.</strong> The batteries can supply at most <strong>30 units</strong> at any moment.</p><div class="table-scroll"><table><thead><tr><th>Load</th><th>Draw (units)</th><th>Needs first</th><th>Needed to get home?</th></tr></thead><tbody><tr><td>Main power bus</td><td>4</td><td>Nothing</td><td>Yes</td></tr><tr><td>Instruments</td><td>6</td><td>Main bus</td><td>Yes</td></tr><tr><td>Guidance computer</td><td>10 while aligning, then 4</td><td>Main bus</td><td>Yes</td></tr><tr><td>Thruster control</td><td>8</td><td>Guidance aligned</td><td>Yes</td></tr><tr><td>Parachute system</td><td>5</td><td>Main bus</td><td>Yes</td></tr><tr><td>Cabin heater</td><td>14</td><td>Main bus</td><td>No</td></tr><tr><td>Science experiment</td><td>12</td><td>Main bus</td><td>No</td></tr><tr><td>Lights</td><td>3</td><td>Main bus</td><td>No</td></tr></tbody></table></div><h3 class="sub">Student tasks</h3><ol><li>Add up the essential loads at their highest draw. Can they all start together?</li><li>Write a numbered power-up sequence with a running total after each step.</li><li>Swap sequences with another group and try to find a step that breaks the limit or a dependency.</li><li>Name one thing you would test on the ground before sending the sequence to the crew.</li></ol>
+</section>
+<section class="block">
+<div class="section-label">06</div>
+<h2 class="section-title">Five-question check (give before and after)</h2>
+<ol><li><p>What ruptured during the flight?</p><ol type="a"><li>A fuel tank in the Lunar Module</li><li>An oxygen tank in the Service Module</li><li>A battery in the Command Module</li><li>A thruster line</li></ol></li><li><p>How should the root cause be classified?</p><ol type="a"><li>A remote cyber attack</li><li>Pilot error</li><li>A latent equipment defect from a ground procedure</li><li>A software update</li></ol></li><li><p>Why did the heater switches fail on the ground?</p><ol type="a"><li>Rated for 28V DC but run at 65V DC, they welded shut</li><li>They were never installed</li><li>Cold made them brittle</li><li>A crew member overrode them</li></ol></li><li><p>Which module did the crew power back up for reentry?</p><ol type="a"><li>The Lunar Module</li><li>The Service Module</li><li>Both at once</li><li>The Command Module</li></ol></li><li><p>Why restore a dead power system in a fixed order?</p><ol type="a"><li>To finish as fast as possible</li><li>To stay within available power and meet each load's dependencies</li><li>So every load starts together</li><li>To avoid writing a procedure</li></ol></li></ol><p class="note">Record only the class scores. Do not collect names.</p>
+</section>
+<section class="block">
+<div class="section-label">07</div>
+<h2 class="section-title">Rubric</h2>
+<div class="table-scroll"><table><thead><tr><th>Criterion</th><th>Developing</th><th>Proficient</th></tr></thead><tbody><tr><td>Limit</td><td>Exceeds it at some step</td><td>Running total shown and always within 30</td></tr><tr><td>Dependencies</td><td>Some loads start too early</td><td>Every load starts after what it needs</td></tr><tr><td>Priorities</td><td>Includes optional loads without reason</td><td>Essential first; optional only with spare power, with a reason</td></tr><tr><td>Root cause</td><td>Calls it an attack or crew error</td><td>Explains the latent defect and why it is not a cyber failure</td></tr></tbody></table></div>
+</section>
+<section class="block">
+<div class="section-label">08</div>
+<h2 class="section-title">Safety and responsible use</h2>
+<ul><li>Defensive scope only: students analyze and design protections. Nobody sends commands, scans networks, or probes any real system.</li><li>This is a paper exercise. No plant, lab rig, or campus system is touched.</li><li>It is not a substitute for site safety procedures.</li><li>Do not try load sequencing on real electrical equipment.</li></ul>
+</section>
+<section class="block">
+<div class="section-label">09</div>
+<h2 class="section-title">Instructor answer key</h2>
+<p class="note">This repository is public, so students can find these answers. Change the numbers or the question order if the check counts toward a grade.</p><details><summary>Show answers</summary><h3 class="sub">Activity</h3><p>At highest draw the essential loads total 4 + 6 + 10 + 8 + 5 = <strong>33</strong>, over the limit, so they cannot all start together. One valid sequence:</p><div class="table-scroll"><table><thead><tr><th>Step</th><th>Action</th><th>Running total</th></tr></thead><tbody><tr><td>1</td><td>Main power bus</td><td>4</td></tr><tr><td>2</td><td>Instruments</td><td>10</td></tr><tr><td>3</td><td>Guidance computer, aligning</td><td>20</td></tr><tr><td>4</td><td>Alignment done, draw falls</td><td>14</td></tr><tr><td>5</td><td>Thruster control</td><td>22</td></tr><tr><td>6</td><td>Parachute system</td><td>27</td></tr></tbody></table></div><p>Lights fit afterwards (30) but leave no margin. Heater and science never fit. Other orders are valid if the total stays within 30 and dependencies are met.</p><h3 class="sub">Five-question check</h3><ol><li><strong>b.</strong> Oxygen Tank 2 in the Service Module.</li><li><strong>c.</strong> Damaged insulation from pre-launch heating; no cyber element.</li><li><strong>a.</strong> With the switches welded shut, the heaters did not cycle off.</li><li><strong>d.</strong> The Command Module had been shut down to save its batteries.</li><li><strong>b.</strong> This is the core idea of black start.</li></ol></details>
+</section>
+<section class="block">
+<div class="section-label">10</div>
+<h2 class="section-title">Sources</h2>
+<ul><li><a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/ap13acc.html">NASA NSSDC: the Apollo 13 accident</a></li><li><a href="https://sma.nasa.gov/sma-disciplines/accllp/apollo-13">NASA Safety and Mission Assurance: Apollo 13</a></li><li><a href="https://niccs.cisa.gov/tools/nice-framework/work-role/operational-technology-ot-cybersecurity-engineering">NICE Framework work role DD-WRL-009 (NICCS)</a></li><li><a href="https://sands-mvcc.github.io/ot/">Teaching Operational Technologies workshop</a></li></ul>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  ScriptedOT teaching pack, CC BY 4.0. Inspired by the <a href="https://sands-mvcc.github.io/ot/">Teaching Operational Technologies</a> faculty development workshop by Dr. John L. Sands. ScriptedOT is a separate project.
+</footer>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>
