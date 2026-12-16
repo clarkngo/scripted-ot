@@ -69,6 +69,10 @@ Each module page is self-contained and built to be projected, printed, or assign
 
 All dialogue extracts are paraphrased rather than quoted verbatim from the source films/shows, and the comic strips are original illustrations, not reproductions of any frames — both modules and comics are safe to project or distribute in a classroom setting.
 
+## Acknowledgment
+
+ScriptedOT was inspired by the [Teaching Operational Technologies](https://sands-mvcc.github.io/ot/) faculty development workshop. It is a separate project, with its own scene-based format, comics and runbooks.
+
 ## License
 
 Dual-licensed:

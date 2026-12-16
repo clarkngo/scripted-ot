@@ -97,4 +97,6 @@ This guide has not yet been validated across institutions, and your experience w
 
 ## Credit and license
 
+ScriptedOT was inspired by the [Teaching Operational Technologies](https://sands-mvcc.github.io/ot/) faculty development workshop. It is a separate project, with its own scene-based format, comics and runbooks.
+
 Code is MIT (`LICENSE`). Course content and comics are CC BY 4.0 (`LICENSE-CONTENT`). To credit: "ScriptedOT" by Clark Ngo, CC BY 4.0, https://clarkngo.github.io/scripted-ot/.

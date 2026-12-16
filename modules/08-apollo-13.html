@@ -56,11 +56,11 @@
 
     <h3 class="sub">Dialogue Extract</h3>
     <div class="quote-block">
-      "Houston, we have a problem."
-      <span class="who">— Jim Lovell, moments after the oxygen tank rupture</span>
+      "Mission Control, something has just gone badly wrong up here."
+      <span class="who">— paraphrased from the crew's call after the oxygen tank rupture (spoken by Jim Lovell in the film; in 1970, Jack Swigert made the call first)</span>
     </div>
     <div class="note">
-      The scene: a routine cryogenic oxygen tank "stir" ignites damaged wiring insulation, rupturing the tank and disabling the Service Module's primary power, oxygen, and water systems. The crew must power down nearly the entire spacecraft to conserve the Lunar Module's limited battery reserves, then execute an unrehearsed manual power-up sequence within strict amperage limits before reentry. Comic strip below is an original educational parody of the scene beats — not frames from the film.
+      The scene: a routine cryogenic oxygen tank "stir" ignites damaged wiring insulation, rupturing the tank and disabling the Service Module's primary power, oxygen, and water systems. The crew must power down nearly the entire spacecraft shelter in the Lunar Module, and conserve its limited supplies. Before reentry they must power the shut-down Command Module back up, following a sequence written on the ground to fit a tight current limit. Comic strip below is an original educational parody of the scene beats — not frames from the film.
     </div>
 
     <h3 class="sub">Scene Visual — Comic Strip</h3>
@@ -126,7 +126,7 @@
 
 
     <h3 class="sub">Real-World Incident Precedent</h3>
-    <p>Apollo 13 (1995) dramatizes an actual event — the April 1970 mission. The authoritative technical account is NASA's Apollo 13 Review Board report (the Cortright Report). Its finding: damaged Teflon insulation on wiring inside Oxygen Tank 2 — caused by a pre-launch ground test conducted at a voltage (65V DC) beyond the tank's thermostatic switch rating (28V DC), welding the switch contacts shut undetected — was ignited by a routine in-flight cryogenic stir, rupturing the tank and damaging adjacent Service Module systems.</p>
+    <p>Apollo 13 (1995) dramatizes an actual event — the April 1970 mission. The authoritative technical account is NASA's Apollo 13 Review Board report (the Cortright Report). Its finding: damaged Teflon insulation on wiring inside Oxygen Tank 2 — damaged during a pre-launch ground procedure — was ignited by a routine in-flight cryogenic stir, rupturing the tank and damaging adjacent Service Module systems. The heaters had been upgraded to run at 65V DC, but their thermostatic safety switches were still rated for 28V DC. When the tank would not empty normally during pre-launch testing, the heaters were run for about eight hours to boil off the oxygen. The switches welded shut, the heaters did not cycle off, and the temperature inside is believed to have passed 1,000°F, damaging the insulation without anyone noticing.</p>
 
     <h3 class="sub">Cinematic vs. Reality Matrix</h3>
     <div class="table-scroll">
@@ -138,7 +138,7 @@
         <tr>
           <td>Failure Vector</td>
           <td>Film compresses the technical explanation into a dramatic bang and immediate crisis recognition.</td>
-          <td>Per the Cortright Report: a latent defect from an out-of-spec ground test months earlier went undetected through pre-flight checks, then was activated by a routine in-flight procedure — a classic latent-defect-plus-normal-operation failure pattern.</td>
+          <td>Per the Cortright Report: a latent defect from an out-of-spec ground procedure weeks earlier went undetected through pre-flight checks, then was activated by a routine in-flight procedure — a classic latent-defect-plus-normal-operation failure pattern.</td>
         </tr>
         <tr>
           <td>Time to Impact</td>
@@ -153,7 +153,7 @@
         <tr>
           <td>Failsafe Behavior</td>
           <td>The Lunar Module is depicted as an improvised "lifeboat" power source under a strict budget.</td>
-          <td>Accurate: the LM was never designed to power the combined stack, and the ad hoc power budget — developed by John Aaron and the EECOM team — had to keep total current draw under a strict limit to avoid tripping the LM's own breakers during the reentry power-up.</td>
+          <td>Largely accurate: the LM served as a lifeboat well beyond what it was designed for. The tightly budgeted power-up, however, was of the <strong>Command Module</strong>, which had been shut down to save its batteries for reentry. John Aaron and the ground team ordered the power-up so it stayed within the current available; the LM was released before reentry.</td>
         </tr>
       </tbody>
     </table>
@@ -161,7 +161,7 @@
 
     <h3 class="sub">Root-Cause Analysis (RCA)</h3>
     <span class="rca-tag">Classification: Mechanical / Process Design</span>
-    <p>A latent wiring defect from an out-of-spec ground test, undetected by pre-flight verification procedures — not a control-system or cyber failure, but a case study in emergency manual sequencing after a Level 0 mechanical failure cascades into total primary-power loss.</p>
+    <p>A latent wiring defect from an out-of-spec ground procedure, undetected by pre-flight verification procedures — not a control-system or cyber failure, but a case study in emergency manual sequencing after a Level 0 mechanical failure cascades into total primary-power loss.</p>
   </section>
 
   <!-- SECTION 4 -->
@@ -176,9 +176,9 @@
         <tr><th>Parameter</th><th>Normal / Baseline</th><th>Trip / Design Threshold</th><th>Condition at Incident</th></tr>
       </thead>
       <tbody>
-        <tr><td>Cryogenic O2 tank pressure</td><td>~865–935 psia</td><td>Thermostat switches rated for 28V DC</td><td>Ground-test exposure to 65V DC welded switch contacts shut, undetected before flight</td></tr>
+        <tr><td>Oxygen tank heater protection</td><td>Thermostatic switches open to stop the heater</td><td>Switches rated for 28V DC</td><td>About 8 hours of 65V DC heating before launch welded the switches shut, undetected</td></tr>
         <tr><td>Tank pressure post-rupture</td><td>N/A</td><td>N/A</td><td>Fell to 0 within roughly 3 minutes of the stir; Tank 1 and fuel cell output subsequently degraded, forcing total Command Module power-down</td></tr>
-        <tr><td>LM entry battery budget</td><td>Standard non-emergency entry checklist power draw</td><td>Hard ceiling to avoid breaker trip</td><td>Constrained to approximately 20 amps average draw for the improvised powered-up return sequence</td></tr>
+        <tr><td>CM entry battery budget</td><td>Standard entry checklist power-up</td><td>Limited current and energy from the entry batteries</td><td>Power-up order rewritten on the ground to stay within the limit</td></tr>
       </tbody>
     </table>
     </div>
@@ -187,7 +187,7 @@
     <ol class="runbook">
       <li><strong>Manual load-shedding to a minimum-power configuration:</strong> immediately upon loss of primary power generation, prioritize life-support systems over all non-essential loads.</li>
       <li><strong>Ground-simulator validation before uplink:</strong> verify any never-before-used power-up sequence in simulation before committing it to the crew, given no onboard capacity for safe trial-and-error under a hard amperage constraint.</li>
-      <li><strong>Strict, procedure-driven power-up sequencing:</strong> follow a specific switch order to avoid inrush current tripping downstream breakers — the direct analog to a modern black-start restoration procedure.</li>
+      <li><strong>Strict, procedure-driven power-up sequencing:</strong> follow a specific switch order so total draw stays within the battery budget — the direct analog to a modern black-start restoration procedure.</li>
       <li><strong>Independent verification of ground-test parameters:</strong> confirm test voltage/thermal exposure against component ratings before flight qualification, addressing the latent-defect root cause directly.</li>
       <li><strong>Post-incident design change:</strong> NASA redesigned the oxygen tank heater/thermostat system and added a third oxygen tank with additional isolation valves for subsequent missions.</li>
     </ol>
@@ -195,8 +195,9 @@
     <h3 class="sub">Standards Reference</h3>
     <div class="std-refs">
       <div class="std-ref"><span class="clause">Apollo 13 Review Board (Cortright Report, 1970)</span> — <span class="desc">the authoritative RCA for this incident.</span></div>
+      <div class="std-ref"><span class="clause">Source</span> — <span class="desc"><a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/ap13acc.html" target="_blank" rel="noopener">NASA NSSDC: the Apollo 13 accident</a> and <a href="https://sma.nasa.gov/sma-disciplines/accllp/apollo-13" target="_blank" rel="noopener">NASA Safety and Mission Assurance: Apollo 13</a>.</span></div>
       <div class="std-ref"><span class="clause">NERC EOP-005</span> — <span class="desc">system restoration and black-start planning, conceptually mapped to the manual power-sequencing lesson.</span></div>
-      <div class="std-ref"><span class="clause">IEC 61508</span> — <span class="desc">component ratings must bound all credible test and operating conditions, not only nominal ones — the direct lesson from the out-of-spec ground-test exposure.</span></div>
+      <div class="std-ref"><span class="clause">IEC 61508</span> — <span class="desc">component ratings must bound all credible test and operating conditions, not only nominal ones — the direct lesson from the out-of-spec ground procedure.</span></div>
     </div>
   </section>
 
