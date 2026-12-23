@@ -858,3 +858,29 @@ section.block { scroll-margin-top: 1rem; }
   .module-facts dt { padding-top: 0.5rem; }
   .module-facts > div:first-child dt { padding-top: 0; }
 }
+
+/* Link out to the Screen vs. Plant motion comic (animation-styles prototype) */
+.replay-link {
+  display: block;
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-bright);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius);
+  background: var(--bg-panel-raised);
+  color: var(--text);
+  text-decoration: none;
+}
+.replay-link:hover { border-color: var(--amber); }
+.replay-link:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.replay-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.replay-title { display: block; font-weight: 700; color: var(--heading); margin: 0.15rem 0; }
+.replay-title::after { content: " \2197"; color: var(--amber); }
+.replay-desc { display: block; font-size: 0.9rem; color: var(--text-dim); }
