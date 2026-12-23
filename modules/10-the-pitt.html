@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module 10 — The Pitt: Alarm Fatigue &amp; Life-Critical Facility Infrastructure | ScriptedOT</title>
-<meta name="description" content="The Pitt (2025) grounded in ECRI Institute and Joint Commission alarm-fatigue findings and a real medical gas cross-connection incident, mapped to NFPA 99/110.">
+<meta name="description" content="The Pitt (2025) grounded in ECRI Institute and Joint Commission alarm-fatigue findings and FDA-documented medical gas mix-ups, mapped to NFPA 99/110.">
 <script>(function(){try{var t=localStorage.getItem('scriptedot-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -36,7 +36,7 @@
   <dl class="module-facts">
     <div><dt>Focus</dt><dd>Alarm Fatigue &amp; Life-Critical Facility Infrastructure Failover</dd></div>
     <div><dt>Source</dt><dd>The Pitt (Max, 2025)</dd></div>
-    <div><dt>Real case</dt><dd>ECRI Institute Alarm Fatigue Hazard Reports; Joint Commission Sentinel Event Alert #50 (2013); Sheridan, WY medical gas cross-connection, 2022</dd></div>
+    <div><dt>Real case</dt><dd>ECRI Institute Alarm Fatigue Hazard Reports; Joint Commission Sentinel Event Alert #50 (2013); FDA medical gas mix-up advisory (2001): Bellbrook, Ohio nursing home, 2000</dd></div>
     <div><dt>RCA ref</dt><dd>ECRI Institute; The Joint Commission; NFPA 99 investigation findings</dd></div>
   </dl>
 
@@ -130,7 +130,13 @@
 
 
     <h3 class="sub">Real-World Incident Precedent</h3>
-    <p>Alarm fatigue is one of the most extensively documented patient-safety hazards in U.S. healthcare. The Joint Commission's 2013 Sentinel Event Alert #50 cited roughly 98 alarm-related patient deaths reported between 2005 and 2010, and ECRI Institute has named alarm hazards among its Top 10 Health Technology Hazards for many consecutive years. Separately, a 2022 medical gas cross-connection incident at a hospital in Sheridan, Wyoming — where a contractor cross-connected a nitrogen line into what should have been an oxygen supply during construction work — illustrates how a facility "failsafe" is only as reliable as its commissioning and source-verification procedure.</p>
+    <p>Alarm fatigue is one of the most extensively documented patient-safety hazards in U.S. healthcare. The Joint Commission's 2013 Sentinel Event Alert #50 reported 98 alarm-related events to The Joint Commission between January 2009 and June 2012, 80 of them deaths, while FDA's MAUDE database logged 566 alarm-related deaths from January 2005 to June 2010; and ECRI Institute has named alarm hazards among its Top 10 Health Technology Hazards for many consecutive years. Separately, FDA documented a series of medical gas mix-ups: in December 2000 a nursing home in Bellbrook, Ohio received a vessel of industrial nitrogen in an oxygen delivery. Its fitting would not connect to the oxygen system, so an employee moved a fitting from an empty oxygen vessel onto it and connected it; four residents died. FDA counted 7 deaths and 15 injuries from such mix-ups over about four years, and found staff "did not understand that the gas-specific connector was a safeguard." A facility failsafe is only as reliable as the people who are allowed to work around it.</p>
+
+    <a class="replay-link" href="../replays/#gas">
+      <span class="replay-tag">Interactive replay</span>
+      <span class="replay-title">Screen vs. Plant: Oxygen mix-up</span>
+      <span class="replay-desc">A motion comic of the 2000 Bellbrook, Ohio nursing home deaths, with the gas alarm panel beside what was in the pipe. Step through it, then decide what to do when the fitting will not connect.</span>
+    </a>
 
     <h3 class="sub">Cinematic vs. Reality Matrix</h3>
     <div class="table-scroll">
@@ -157,7 +163,7 @@
         <tr>
           <td>Failsafe Behavior</td>
           <td>Facility and clinical systems are implied to be manageable manually through the crisis by attentive staff.</td>
-          <td>The Sheridan, WY cross-connection shows a failsafe gap can be catastrophic and silent — a mislabeled/miswired gas source was not caught by any automatic verification system before patient harm occurred, showing that facility "failsafes" are only as good as commissioning procedures, not real-time monitoring alone.</td>
+          <td>The Bellbrook mix-up shows a failsafe gap can be catastrophic and silent — the gas-specific connector did its job and refused the nitrogen vessel, but staff swapped the fitting, and a pressure alarm cannot tell nitrogen from oxygen. Failsafes are only as good as the procedures that forbid defeating them, not real-time monitoring alone.</td>
         </tr>
       </tbody>
     </table>
@@ -165,7 +171,7 @@
 
     <h3 class="sub">Root-Cause Analysis (RCA)</h3>
     <span class="rca-tag">Classification: Human Factors / HMI Alarm Fatigue + Process Design</span>
-    <p>Primary: Human Factors / Alarm Fatigue, per the Joint Commission and ECRI Institute. Compounded, in the medical-gas grounding case specifically, by a Process Design/Commissioning failure — no independent verification of gas line identity before connection to a patient supply, a violation of NFPA 99 source-verification requirements.</p>
+    <p>Primary: Human Factors / Alarm Fatigue, per the Joint Commission and ECRI Institute. Compounded, in the medical-gas grounding case specifically, by a Process Design/Commissioning failure — no label check before connection, a gas-specific connector defeated by swapping fittings, and no knowledgeable second person verifying the connection before gas entered the system (FDA Public Health Advisory, July 2001).</p>
   </section>
 
   <!-- SECTION 4 -->
@@ -192,7 +198,7 @@
     <ol class="runbook">
       <li><strong>Alarm rationalization program (ISA-18.2 methodology):</strong> apply to both clinical monitors and BAS/facility alarm panels — eliminate default/non-customized alarm limits, classify and prioritize by clinical/operational significance.</li>
       <li><strong>Independent annunciation paths for life-critical facility alarms:</strong> ensure medical gas and isolation-room pressure alarms cannot be masked by clinical alarm volume.</li>
-      <li><strong>Positive source verification for medical gas lines:</strong> gas-specific fittings and commissioning pressure/identity testing before any line is placed into service — directly addressing the cross-connection failure mode.</li>
+      <li><strong>Positive source verification for medical gas supply:</strong> check the label on every vessel, never use adapters or change fittings (a vessel that will not connect goes back to the supplier), and have a knowledgeable person verify the connection before gas enters the system — FDA's 2001 recommendations after the Bellbrook deaths.</li>
       <li><strong>Redundant, independently tested ATS/generator failover:</strong> verify the mandated sub-10-second transfer time on a routine test schedule, not only during real events.</li>
       <li><strong>Defined escalation and manual-bypass procedures:</strong> allow facilities staff to silence/acknowledge nuisance BAS alarms without suppressing genuinely life-critical ones.</li>
     </ol>

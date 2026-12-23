@@ -37,7 +37,7 @@
     <div><dt>Focus</dt><dd>Remote Command Injection &amp; Cascading Infrastructure Failure</dd></div>
     <div><dt>Source</dt><dd>Live Free or Die Hard (20th Century Fox, 2007)</dd></div>
     <div><dt>Real case</dt><dd>2015 Ukraine Power Grid Attack (BlackEnergy); 1999 Bellingham/Olympic Pipeline Rupture</dd></div>
-    <div><dt>RCA ref</dt><dd>E-ISAC/SANS 2016 Ukraine report; NTSB/CSB Bellingham findings</dd></div>
+    <div><dt>RCA ref</dt><dd>E-ISAC/SANS 2016 Ukraine report; NTSB PAR-02/02 (Bellingham)</dd></div>
   </dl>
 
   <nav class="section-nav" aria-label="Sections in this module">
@@ -129,12 +129,18 @@
 
 
     <h3 class="sub">Real-World Incident Precedent</h3>
-    <p>Two distinct real incidents ground this module. The <strong>2015 Ukraine power grid attack</strong> (BlackEnergy/KillDisk, later followed by the 2016 Industroyer/CRASHOVERRIDE malware) saw attackers spend months gaining access via spear-phishing and stolen VPN credentials before remotely opening breakers at three regional utilities, cutting power to roughly 230,000 customers. The <strong>1999 Bellingham, Washington Olympic Pipeline rupture</strong> occurred when the SCADA system became unresponsive during concurrent database development work; operators lost timely visibility into rising line pressure, a downstream valve was left in an unfavorable configuration, and the pipeline ruptured and ignited, killing three people — investigated by the NTSB and referenced extensively in CSB process-safety literature.</p>
+    <p>Two distinct real incidents ground this module. The <strong>2015 Ukraine power grid attack</strong> (BlackEnergy/KillDisk, later followed by the 2016 Industroyer/CRASHOVERRIDE malware) saw attackers spend months gaining access via spear-phishing and stolen VPN credentials before remotely opening breakers at three regional utilities, cutting power to roughly 230,000 customers. The <strong>1999 Bellingham, Washington Olympic Pipeline rupture</strong> occurred when the SCADA system became unresponsive during concurrent database development work; a command to start a downstream pump failed to execute, an inlet block valve at the Bayview terminal closed unexpectedly, and pressure surged in a section of pipe that had been damaged years earlier. The line ruptured; after the system came back, the line was restarted before the leak was found, and about 1½ hours after the rupture the gasoline ignited in Whatcom Creek, killing three people (NTSB Pipeline Accident Report PAR-02/02).</p>
 
     <a class="replay-link" href="../replays/#ukr">
       <span class="replay-tag">Interactive replay</span>
       <span class="replay-title">Screen vs. Plant: Ukraine 2015</span>
       <span class="replay-desc">A motion comic of this incident, with the operator screen beside what the plant was doing. Step through it, follow the stolen passwords to the moving cursor, then decide how to get the power back on.</span>
+    </a>
+
+    <a class="replay-link" href="../replays/#bel">
+      <span class="replay-tag">Interactive replay</span>
+      <span class="replay-title">Screen vs. Plant: Bellingham 1999</span>
+      <span class="replay-desc">A motion comic of the pipeline rupture, with the frozen SCADA screen beside what the pipe was doing. Step through it, then decide whether to restart the line.</span>
     </a>
 
     <h3 class="sub">Cinematic vs. Reality Matrix</h3>
@@ -152,17 +158,17 @@
         <tr>
           <td>Time to Impact</td>
           <td>Grid cascades and gas explosions occur within minutes of keystrokes.</td>
-          <td>Ukraine's actual breaker-opening operation took under 30 minutes at each utility after a 6–9 month intrusion lifecycle; Bellingham's rupture-to-ignition took roughly 1 hour 15 minutes after pressure began rising undetected.</td>
+          <td>Ukraine's actual breaker-opening operation took under 30 minutes at each utility after a 6–9 month intrusion lifecycle; Bellingham's gasoline ignited about 1½ hours after the rupture, while the leak went unrecognized and the line was briefly restarted.</td>
         </tr>
         <tr>
           <td>Operator Visibility</td>
           <td>Operators are shown as instantly and totally blind to the intrusion.</td>
-          <td>Ukraine operators watched their own mouse cursors move and breakers open in real time — control was visibly wrested from them, not silently; Bellingham operators had a frozen, delayed SCADA display and did not realize commands weren't taking effect.</td>
+          <td>Ukraine operators watched their own mouse cursors move and breakers open in real time — control was visibly wrested from them, not silently; Bellingham's controller noticed that SCADA had stopped executing commands and phoned a pump station to shut a unit down by hand, but could not control the line remotely during the critical minutes.</td>
         </tr>
         <tr>
           <td>Failsafe Behavior</td>
           <td>No meaningful automatic protection intervenes; systems are fully subverted by the attacker.</td>
-          <td>Ukraine utilities recovered largely by manually driving to substations and closing breakers by hand, since remote control itself had been compromised; Bellingham had no automatic high-pressure shutdown independent of the failed SCADA path — a documented finding that drove later HIPPS requirements.</td>
+          <td>Ukraine utilities recovered largely by manually driving to substations and closing breakers by hand, since remote control itself had been compromised; at Bellingham the NTSB found the Bayview terminal's relief valve had not been tested under realistic operating conditions and its inlet valve had closed unintentionally before without the cause being corrected.</td>
         </tr>
       </tbody>
     </table>
@@ -170,7 +176,7 @@
 
     <h3 class="sub">Root-Cause Analysis (RCA)</h3>
     <span class="rca-tag">Classification: Network/Cyber (Ukraine) + Process Design &amp; Human Factors (Bellingham)</span>
-    <p>Ukraine 2015: credential theft and inadequate segmentation between corporate IT and SCADA/EMS. Bellingham 1999: a SCADA system overloaded by concurrent, unrelated development work, with no independent high-pressure protection layer and delayed operator recognition of the anomaly.</p>
+    <p>Ukraine 2015: credential theft and inadequate segmentation between corporate IT and SCADA/EMS. Bellingham 1999: damaged pipe that inspection did not catch, safety devices not tested under realistic conditions, repeated unexplained valve closures, and database development work on the live SCADA system that made it unresponsive at a critical time (NTSB PAR-02/02 probable cause).</p>
   </section>
 
   <!-- SECTION 4 -->
@@ -186,7 +192,7 @@
       </thead>
       <tbody>
         <tr><td>Substation breaker status</td><td>Per feeder configuration, protection relay-supervised</td><td>Automatic trip on abnormal frequency/current</td><td>~30 substations manually opened by attacker command, ~230,000 customers without power for 1–6 hours (Ukraine 2015)</td></tr>
-        <tr><td>Pipeline segment pressure</td><td>~370–400 psi in the affected segment</td><td>Maximum Allowable Operating Pressure (MAOP)</td><td>Pressure spiked while SCADA was unresponsive and a downstream valve was left closed, exceeding the pipe's degraded failure threshold (Bellingham 1999)</td></tr>
+        <tr><td>Pipeline segment pressure</td><td>1,500 psig recorded at the Bayview inlet; ~1,430 psig modeled at the rupture</td><td>Maximum Allowable Operating Pressure (MAOP)</td><td>Pressure spiked while SCADA was unresponsive and the Bayview inlet block valve closed, exceeding what the damaged pipe could hold (Bellingham 1999)</td></tr>
       </tbody>
     </table>
     </div>
@@ -195,8 +201,8 @@
     <ol class="runbook">
       <li><strong>Network segmentation &amp; MFA-controlled remote access:</strong> isolate corporate IT from SCADA/EMS with jump hosts and multi-factor authentication — directly addresses the credential-theft pathway exploited in Ukraine.</li>
       <li><strong>Independent manual/black-start breaker capability:</strong> ensure every substation can be operated locally without dependence on remote SCADA control.</li>
-      <li><strong>High-Integrity Pressure Protection System (HIPPS):</strong> deploy an SIS-based emergency shutdown independent of the primary SCADA/telemetry path for pipeline over-pressure protection — the direct post-Bellingham corrective measure.</li>
-      <li><strong>SCADA performance monitoring:</strong> automatically alert operators when polling latency or display refresh exceeds a defined threshold, addressing the "frozen display" root cause at Bellingham.</li>
+      <li><strong>High-Integrity Pressure Protection System (HIPPS):</strong> deploy an SIS-based emergency shutdown independent of the primary SCADA/telemetry path for pipeline over-pressure protection — an independent layer that does not rely on SCADA being responsive.</li>
+      <li><strong>SCADA performance monitoring:</strong> automatically alert operators when polling latency or display refresh exceeds a defined threshold, and keep database and development work on an off-line workstation, never the live system (NTSB recommendation P-02-5 after Bellingham).</li>
       <li><strong>Multi-site incident response runbook:</strong> pre-stage manual override procedures at each site rather than relying solely on centralized response.</li>
     </ol>
 

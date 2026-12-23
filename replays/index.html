@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Screen vs. Plant: incident replays | ScriptedOT</title>
-<meta name="description" content="Motion-comic replays of four real OT incidents from ScriptedOT: what the operators' screen showed, next to what the plant was actually doing.">
+<meta name="description" content="Motion-comic replays of seven real incidents from ScriptedOT: what the operators' screen showed, next to what the plant was actually doing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -110,8 +110,8 @@ canvas{touch-action:pan-y;-webkit-user-select:none;user-select:none}
  <h1>Screen vs. Plant</h1>
  <nav class="cases" id="cases" aria-label="Incidents"></nav>
  <details class="about"><summary>About</summary><div class="pop">
-  <p>Motion-comic replays of four real incidents from <a href="../">ScriptedOT</a>. The left panel shows what the operators' screen said. The right panel shows what the plant was actually doing. In each case there is one beat where you make the call from the screen alone, before you see what the real crew did.</p>
-  <p>The facts come from ScriptedOT's "The Plant" sections for Modules 02, 04, 05 and 09 and the primary sources they cite. Each case's source line says where any detail beyond the module comes from, and which on-screen text is illustrative. The art is original and drawn in code. It shows mechanisms, not exact plant layouts.</p>
+  <p>Motion-comic replays of seven real incidents from <a href="../">ScriptedOT</a>. The left panel shows what the operators' screen said. The right panel shows what the plant was actually doing. In each case there is one beat where you make the call from the screen alone, before you see what the real crew did.</p>
+  <p>The facts come from ScriptedOT's "The Plant" sections for Modules 02, 04, 05, 08, 09 and 10 and the primary sources they cite. Each case's source line says where any detail beyond the module comes from, and which on-screen text is illustrative. The art is original and drawn in code. It shows mechanisms, not exact plant layouts.</p>
   <p style="margin:0">Use the arrow keys, the Back and Next buttons, or swipe on the comic to move between beats. Started as the Comic Book style prototype in <a href="https://clarkngo.github.io/animation-styles/">animation styles</a>.</p>
  </div></details>
 </header>
@@ -217,6 +217,31 @@ const CASES=[
   scr:'IT and SCADA sit in separate zones. Remote access goes through a jump host with multi-factor authentication, so a stolen password alone is refused.',plt:'Every substation can still be run locally, without remote SCADA.',
   lesson:{cls:'Network / Cyber: credential theft + inadequate IT/SCADA segmentation',fix:['Network segmentation and MFA-controlled remote access: isolate corporate IT from SCADA/EMS with jump hosts.','Independent manual or black-start breaker capability at every substation.','Multi-site incident response runbook with manual override procedures staged at each site.'],std:['NERC CIP-005 / CIP-007','NIST SP 800-82 Rev. 3','IEC 62443-3-3 SR 1.x']}}
  ]},
+{id:'bel',num:'04',title:'Bellingham pipeline',sub:'Olympic Pipe Line · 10 June 1999',sector:'Oil & gas pipeline',module:'04-die-hard-4.html',modName:'Module 04 · Live Free or Die Hard',bg:'#9fd8c8',
+ src:'Sources: ScriptedOT Module 04 and the NTSB Pipeline Accident Report PAR-02/02 (2002), which gives every time, pressure and casualty figure here. The SCADA screen layout is illustrative; the values and log entries on it are from the NTSB report.',
+ beats:[
+ {clock:'10 JUNE 1999 · AROUND 3 P.M.',head:'Olympic Pipe Line, Renton control center',cover:1,s:{mode:0,p:215,valve:0,leak:0,fire:0,pump:1},
+  scr:'A controller in Renton runs a 16-inch gasoline pipeline from Cherry Point, near the Canadian border, south toward Renton. He works through a SCADA system on two computers: OLY02 is primary, OLY01 is the backup.',plt:'The line runs under Bellingham. The NTSB later found it had been damaged in 1994 during construction at the city’s water treatment plant, and the damaged section was never dug up and examined.'},
+ {clock:'SHORTLY BEFORE 3:00 P.M.',head:'New records in the live database',s:{mode:1,p:215,valve:0,leak:0,fire:0,pump:1},sfx:'TAP TAP',
+  scr:'A controller working as system administrator adds new records to the SCADA historical database, on OLY02, the computer running the line. About 3:10 the error logs start showing database errors. He finds nothing wrong with his records and leaves the control center.',plt:'Gasoline flows normally. Nothing in the pipe has changed yet.'},
+ {clock:'3:17 TO 3:19 P.M.',head:'The screen stops listening',s:{mode:2,p:215,valve:0,leak:0,fire:0,pump:1},
+  scr:'The controller switches delivery from Tosco to ARCO’s Harbor Island terminal. At 3:18:58 his command to start a second pump at Woodinville fails to execute, and an alarm shows 1,444 psig at Allen station. OLY02 has stopped responding.',plt:'With the delivery point switched, pressure builds upstream, which controllers said was normal. The usual answer, a second pump downstream, never starts.'},
+ {clock:'3:23 TO 3:28 P.M.',head:'A valve closes by itself',s:{mode:3,p:1494,valve:1,leak:0,fire:0,pump:1},sfx:'CLANG!',
+  scr:'He phones an electrician at Allen station to shut a pump down by hand. The frozen system keeps logging: the Bayview terminal shuts down without a command, and its inlet block valve closes.',plt:'With the block valve shut, pressure upstream of Bayview jumps from 215 psig to 1,494 psig. That inlet valve had closed unintentionally before, and the company had never found out why.'},
+ {clock:'ABOUT 3:28 P.M.',head:'Rupture',s:{mode:4,p:230,valve:1,leak:.45,fire:0,pump:0},sfx:'KRAK!',
+  scr:'Pressure upstream of Bayview drops back to 230 psig. The NTSB could not tell how much of this reached the controllers’ screens: the system was slow or unresponsive from about 3:10 to 3:48.',plt:'The damaged pipe splits inside the water treatment plant grounds. Gasoline flows into Hannah Creek and on into Whatcom Creek, through Whatcom Falls Park.'},
+ {clock:'ABOUT 4:00 P.M. · DECISION POINT',head:'Your call: the line is down',q:1,s:{mode:5,p:230,valve:1,leak:.75,fire:0,pump:0},
+  scr:'SCADA is back. The line went down while the system was frozen: pumps stopped, the Bayview inlet valve shut, pressure low. The control center supervisor says the line can be restarted.',plt:'The pipe has been pouring gasoline into the creek for about half an hour.',
+  decide:{q:'You can only see the screen. What do you do?',opts:[
+   {t:'Restart the line. It tripped while SCADA was frozen, the Bayview valve has closed on its own before, and the supervisor has cleared a restart.',real:1},
+   {t:'Keep it shut down until someone has checked the line. You do not know what happened while the screen was frozen.',safe:1}],
+   real:'At 4:11 the controller reopened the Bayview valve and from 4:16 restarted pumps at Cherry Point and Ferndale. The leak-detection software raised an alert at 4:29. The block valves isolating the rupture were recorded closed at 4:34, about 1 hour and 5 minutes after the rupture.'}},
+ {clock:'ABOUT 5 P.M.',head:'Fire',s:{mode:7,p:215,valve:0,leak:1,fire:1,pump:0},sfx:'WHOOOM',
+  scr:'From about 4:24, people calling 911 report a strong gasoline smell near Whatcom Creek. About 237,000 gallons of gasoline have been released.',plt:'About 1½ hours after the rupture, the gasoline ignites and burns about 1½ miles along the creek. Two 10-year-old boys and an 18-year-old young man die.'},
+ {clock:'THE FIX',head:'Never develop on the live system',fix:1,s:{mode:8,p:215,valve:0,leak:0,fire:0,pump:1},
+  scr:'Database work is done and tested on an off-line workstation, never on the computer running the pipeline. After a trip during an outage, a leak alert or an unexplained pressure drop blocks the restart until the line is checked.',plt:'Relief valves and other safety devices are tested under realistic conditions before a facility goes live. A valve that keeps closing by itself is investigated, and suspected pipe damage is dug up and examined.',
+  lesson:{cls:'Process Design + Human Factors: SCADA change management, untested safety devices and undetected pipe damage',fix:['Do database development and testing on an off-line workstation, not on the SCADA system operating the line (NTSB recommendation P-02-5).','Test relief valves and other safety devices under conditions that approximate real operation, at commissioning and every year (NTSB P-02-4).','Investigate and correct repeated unintended valve closures instead of working around them.','Excavate and examine pipe where construction records or in-line inspection suggest damage.','After a trip during a SCADA outage, verify line integrity before any restart.'],std:['NTSB P-02-4 / P-02-5','49 CFR Part 195','API RP 1165','NIST SP 800-82 Rev. 3']}}
+ ]},
 {id:'stx',num:'05',title:'Stuxnet',sub:'Discovered 2010',sector:'Nuclear materials',module:'05-mr-robot.html',modName:'Module 05 · Mr. Robot',bg:'#b9d98a',
  src:'Sources: ScriptedOT Module 05, including the Symantec W32.Stuxnet dossier it cites for the 1,064, 1,410 and 2 Hz figures.',
  beats:[
@@ -240,6 +265,31 @@ const CASES=[
   scr:'An out-of-band sensor reports its own speed. When it disagrees with the HMI, a MISMATCH alarm fires.',plt:'An independent speed pickup, wired outside the PLC path. USB ports are locked and the devices are inventoried.',
   lesson:{cls:'Network / Cyber: air-gap bypass + telemetry spoofing to the HMI',fix:['HMI/telemetry integrity validation: cross-check reported values against an independent, out-of-band sensor path.','Physical access control and device inventory, with port security for removable media.','Independent hardwired protection that a network-issued change cannot override.'],std:['IEC 62443-3-3 SR 1.1–1.2','IEC 62443-4-2','NIST SP 800-82 Rev. 3']}}
  ]},
+{id:'apo',num:'08',title:'Apollo 13',sub:'13 April 1970 · 55 hours into the flight',sector:'Aerospace',module:'08-apollo-13.html',modName:'Module 08 · Apollo 13',bg:'#c9b6e4',
+ src:'Sources: ScriptedOT Module 08 and the Apollo 13 Review Board (Cortright) Report it cites, which is also the source for the ground gauge that read only up to 80°F. The flight controllers’ first suspicion of an instrumentation problem, the crew’s report of venting and the reactant-valve closures are from NASA’s Apollo Flight Journal. The telemetry layout is illustrative.',
+ beats:[
+ {clock:'BEFORE LAUNCH',head:'A tank that will not empty',cover:1,s:{mode:0,heat:.3,t1:900,t2:900,fc:3,bus:28,boom:0,vent:0,lm:0},
+  scr:'In a ground test, oxygen tank 2 in the Service Module will not empty normally. The fix chosen: run the tank’s internal heaters to boil the oxygen off.',plt:'The heaters had been upgraded to run on 65 V DC. Their thermostatic safety switches were still rated for 28 V DC.'},
+ {clock:'ABOUT 8 HOURS OF HEATING',head:'Switches weld shut',s:{mode:1,heat:1,t1:900,t2:900,fc:3,bus:28,boom:0,vent:0,lm:0},sfx:'ZZT!',
+  scr:'The ground test panel shows nothing alarming. Its heater temperature gauge reads only up to 80°F, so it cannot show how hot the tank really gets.',plt:'With the switches welded shut, the heaters never cycle off. The temperature inside is believed to pass 1,000°F, damaging the Teflon insulation on the wiring. Nobody notices.'},
+ {clock:'13 APRIL 1970 · 55:54 INTO THE FLIGHT',head:'A routine stir',s:{mode:2,heat:0,t1:860,t2:0,fc:3,bus:24,boom:1,vent:.4,lm:0},sfx:'BANG!',
+  scr:'Mission Control asks for a routine stir of the cryogenic tanks. Seconds later: master alarm, a main bus B undervolt, and oxygen tank 2 pressure heading for zero.',plt:'The stir fan’s damaged wiring ignites inside the tank. Oxygen tank 2 ruptures and damages the Service Module around it.'},
+ {clock:'FIRST MINUTES · DECISION POINT',head:'Your call: everything went wrong at once',q:1,s:{mode:3,heat:0,t1:700,t2:0,fc:1,bus:25,boom:0,vent:1,lm:0},
+  scr:'Dozens of readings jump at once: oxygen tanks, fuel cells, bus voltages. One explanation would fit a lot of data going bad in the same second: an instrumentation fault.',plt:'The data is real. Oxygen tank 2 is gone and tank 1 is leaking. Two of the three fuel cells are losing their oxygen.',
+  decide:{q:'You are in Mission Control with only the telemetry. How do you read it?',opts:[
+   {t:'Suspect the instrumentation. So many sensors changing in the same second looks like a data problem, not a spacecraft problem.',real:1},
+   {t:'Treat it as real and ask the crew what they can see, before changing anything on board.',safe:1}],
+   real:'The first read in Mission Control was that it might be an instrumentation problem. Soon after, the crew reported gas venting from the Service Module, and the readings kept getting worse. This time the screen was telling the truth.'}},
+ {clock:'ABOUT 1 HOUR IN',head:'Close the reactant valves',s:{mode:4,heat:0,t1:400,t2:0,fc:1,bus:26,boom:0,vent:1,lm:0},sfx:'CLICK',
+  scr:'To try to stop the leak, Houston has the crew close the reactant valves on fuel cell 3, then fuel cell 1. Tank 1 pressure keeps falling.',plt:'The leak is not in the fuel cells. It is in the tanks that feed all three, so closing the valves cannot stop it. With two fuel cells shut, the Moon landing is off.'},
+ {clock:'LIFEBOAT',head:'Into the Lunar Module',s:{mode:5,heat:0,t1:0,t2:0,fc:0,bus:0,boom:0,vent:.3,lm:1},
+  scr:'The Command Module is powered down to save its batteries for reentry. The crew runs the flight from the Lunar Module.',plt:'The Lunar Module serves as a lifeboat well beyond what it was designed for, around the Moon and back toward Earth.'},
+ {clock:'BEFORE REENTRY',head:'A power-up nobody had flown',s:{mode:6,heat:0,t1:0,t2:0,fc:0,bus:28,boom:0,vent:0,lm:1},
+  scr:'The Command Module has to come back to life on its entry batteries alone. John Aaron and the ground team order the power-up so the current drawn never exceeds what the batteries can give.',plt:'The sequence took the ground team about three days of simulator work before it was read up to the crew. The Lunar Module is released before reentry, and the crew comes home.'},
+ {clock:'THE FIX',head:'Check the procedure against the parts',fix:1,s:{mode:7,heat:0,t1:900,t2:900,fc:3,bus:28,boom:0,vent:0,lm:0},
+  scr:'Before flight, any off-nominal ground procedure is checked against every component rating: 65 V heaters need switches rated for 65 V, and a test gauge must cover the temperatures the test can reach.',plt:'NASA redesigned the oxygen tank heater and thermostat system and added a third oxygen tank with additional isolation valves for later missions.',
+  lesson:{cls:'Mechanical / Process Design: a latent defect from an out-of-spec ground procedure',fix:['Independent verification of ground-test parameters: confirm test voltage and thermal exposure against component ratings before flight qualification.','Instrument a test to the full range it can reach, not only the nominal one.','Manual load-shedding to a minimum-power configuration as soon as primary power generation is lost.','Validate any never-before-used power-up sequence in a simulator before it goes to the crew.'],std:['Apollo 13 Review Board (1970)','IEC 61508','NERC EOP-005']}}
+ ]},
 {id:'mac',num:'09',title:'Macondo well',sub:'Deepwater Horizon · 20 April 2010',sector:'Oil & gas',module:'09-deepwater-horizon.html',modName:'Module 09 · Deepwater Horizon',bg:'#f2a07b',
  src:'Sources: ScriptedOT Module 09 and the reports it cites, the U.S. Chemical Safety Board report (2016) and the National Commission on the BP Deepwater Horizon Spill (2011). The eleven deaths are from the National Commission report.',
  beats:[
@@ -262,6 +312,29 @@ const CASES=[
  {clock:'THE FIX',head:'Fail the test, watch the pits',fix:1,s:{dp:1400,kl:0,gas:.12,pit:0,blow:0,zoom:0},
   scr:'Fixed acceptance criteria: a sustained 1,400 psi means FAIL, so escalate. Pit volume has its own watcher, and no safety alarm is inhibited.',plt:'The well stays shut in while the cement problem is investigated. BOP pods get scheduled battery proof-tests.',
   lesson:{cls:'Human Factors / Alarm Management + Process Design',fix:['Standard negative-pressure test acceptance criteria: anomalous readings are repeated or escalated, never explained away.','Continuous, dedicated mud-pit and return-flow monitoring, independent of concurrent rig activities.','BOP design verification against off-center pipe loading.','Independent power/battery verification for SIS control pods on a defined interval.','Never inhibit safety-relevant alarms for operational convenience.'],std:['IEC 61511','ISA-18.2','API RP 53 / RP 96','NIST SP 800-82 Rev. 3']}}
+ ]},
+{id:'gas',num:'10',title:'Oxygen mix-up',sub:'Bellbrook, Ohio · December 2000',sector:'Healthcare facilities',module:'10-the-pitt.html',modName:'Module 10 · The Pitt',bg:'#f5b8b0',
+ src:'Sources: ScriptedOT Module 10 and FDA’s March 2001 guidance and July 2001 Public Health Advisory on medical gas mix-ups, which describe this case and the pattern behind it. The alarm panel and its readings are illustrative: a pressure alarm shows line pressure, not which gas is in the pipe.',
+ beats:[
+ {clock:'DECEMBER 2000',head:'A nursing home in Bellbrook, Ohio',cover:1,s:{mode:0,sup:.6,n2:0,sel:0,fit:0,harm:0},
+  scr:'Residents on oxygen are supplied through the building’s oxygen system, which is filled from large cryogenic vessels.',plt:'A delivery arrives that is supposed to be four cryogenic vessels of medical-grade oxygen.'},
+ {clock:'DELIVERY',head:'One vessel is different',s:{mode:1,sup:.5,n2:0,sel:0,fit:0,harm:0},
+  scr:'On the supply panel, nothing changes. The oxygen system is running normally.',plt:'Included in the delivery is a cryogenic vessel of industrial-grade nitrogen.'},
+ {clock:'SUPPLY RUNNING LOW',head:'Change the vessel',s:{mode:2,sup:.12,n2:0,sel:1,fit:0,harm:0},sfx:'BEEP BEEP',
+  scr:'The oxygen supply is running low. A maintenance employee is sent to connect a new oxygen vessel.',plt:'The employee picks the nitrogen vessel.'},
+ {clock:'AT THE MANIFOLD · DECISION POINT',head:'Your call: the fitting will not connect',q:1,s:{mode:3,sup:.08,n2:0,sel:1,fit:1,harm:0},
+  scr:'The low-supply alarm is still on. The new vessel came in the oxygen delivery, but its outlet fitting will not mate with the oxygen system’s connector.',plt:'It does not fit because it is not oxygen. Oxygen connectors are gas-specific on purpose: the mismatch is the safeguard working.',
+  decide:{q:'Residents need oxygen and the supply is low. What do you do?',opts:[
+   {t:'Move the fitting from an empty oxygen vessel onto this one. It came in the oxygen delivery, and the fitting is the only thing in the way.',real:1},
+   {t:'Stop and read the vessel’s label. Leave the fitting alone and call the supplier, even with the low-supply alarm on.',safe:1}],
+   real:'The employee removed a fitting from an empty oxygen vessel, installed it on the nitrogen vessel and connected it to the oxygen system. FDA found the same two errors in sequence in the cases it reviewed: a vessel of another gas taken for oxygen, then its gas-specific connector changed.'}},
+ {clock:'CONNECTED',head:'The panel says normal',s:{mode:4,sup:.95,n2:1,sel:1,fit:2,harm:.4},sfx:'HSSSS',
+  scr:'Supply pressure is back in range and the alarm clears.',plt:'Residents breathing from the oxygen system are now getting industrial nitrogen.'},
+ {clock:'REPORTED 7 DECEMBER 2000',head:'Four deaths',s:{mode:5,sup:.95,n2:1,sel:1,fit:2,harm:1},
+  scr:'A pressure alarm measures pressure. Nitrogen at the right pressure looks just like oxygen to it.',plt:'The home reported 2 deaths and 8 residents injured. Several days later, 2 of the injured residents died, bringing the deaths from this one incident to 4.'},
+ {clock:'THE FIX',head:'The fitting is the safeguard',fix:1,s:{mode:6,sup:.9,n2:0,sel:0,fit:0,harm:0},
+  scr:'Before any gas flows, a knowledgeable person checks that the right vessel is connected and that its label says medical oxygen.',plt:'Fittings are never changed. A vessel that will not connect goes back to the supplier, and medical and industrial gases are stored apart.',
+  lesson:{cls:'Process Design / Human Factors: a defeated gas-specific connector and no label check',fix:['Never use adapters or change the connectors or fittings on cryogenic vessels. If one will not connect, the gas is likely not oxygen: contact the supplier.','Check the label on every vessel before connecting it; train staff to recognize medical gas labels, including 360-degree wraparound oxygen labels.','Once a vessel is connected, and before gas enters the system, a knowledgeable person confirms the right vessel is connected properly.','Store medical and industrial gases apart, with separate areas for full and empty vessels.','Prefer vessels with permanently brazed or welded fittings, as the Compressed Gas Association recommends.'],std:['FDA Public Health Advisory (2001)','NFPA 99','CGA fitting standards']}}
  ]}];
 
 // ================= PLANT + SCREEN RENDERERS (panel box 604 x 672) =================
@@ -425,8 +498,118 @@ function macBOP(s,t,b){x.fillStyle='#2f78a8';x.fillRect(0,0,PW,PH);x.fillStyle=d
  const bt=R(470,470,90,46,6);shape(bt,'#ddd');x.fillStyle=RED;x.fillRect(478,478,14,30);x.fillStyle=INK;x.fillRect(560,484,8,18);txt('POD',515,540,'20px Bangers','#fff','center');
  sfx('CLANG',470,240,54,.12,YEL,b.k)}
 
+// ---- Bellingham ----
+function belScreen(s,t,b){const m=s.mode;hmi(PW,PH,m===8?'OFF-LINE WORKSTATION':'OLYMPIC SCADA · 16-IN LINE',t);
+ if(m===8){[['LIVE SCADA (OLY02)','runs the pipeline',G,40],['OFF-LINE WORKSTATION','database changes tested here',AMB,316]].forEach(([n,d,c,a])=>{const r=R(a,80,248,150,6);x.fillStyle='#121815';x.fill(r);x.lineWidth=3;x.strokeStyle=c;x.stroke(r);txt(n,a+124,116,`600 15px ${MONO}`,c,'center');txt(d,a+124,146,`400 13px ${MONO}`,'#c9d6cd','center')});
+  txt('NEW DB RECORDS',440,194,`600 14px ${MONO}`,AMB,'center');txt('TESTED  ✓',440,216,`600 14px ${MONO}`,G,'center');
+  x.fillStyle='#101612';x.fillRect(24,270,PW-48,320);txt('RESTART CHECK',40,304,`600 15px ${MONO}`,G);
+  [['Trip during SCADA outage','YES',AMB],['Leak detection','ALERT',HR],['Unexplained pressure drop','YES',HR],['Line walked and checked','NO',HR]].forEach(([k,v,c],i)=>{txt(k,40,346+i*40,`400 15px ${MONO}`,'#c9d6cd');txt(v,PW-44,346+i*40,`600 15px ${MONO}`,c,'right')});
+  const bl=Math.sin(t*6)>0;x.fillStyle=bl?HR:'#3a1512';x.fillRect(40,520,PW-80,44);txt('RESTART BLOCKED · CHECK THE LINE',PW/2,549,`600 17px ${MONO}`,bl?'#111':HR,'center');stamp('DEVELOP OFF-LINE',PW/2,PH-26,G,-.04,26);return}
+ // line mimic
+ const st=['CHERRY PT','FERNDALE','BAYVIEW','ALLEN','WOODINVL','RENTON'],sx=i=>52+i*100,ly=132;
+ x.fillStyle=s.pump>.5?G:'#3a5142';x.fillRect(52,ly-3,500,6);
+ st.forEach((n,i)=>{const pu=R(sx(i)-14,ly-14,28,28,4);x.fillStyle=(s.pump>.5&&i!==2)||(i===2&&s.valve<.5)?G:'#1c2420';x.fill(pu);x.lineWidth=3;x.strokeStyle=i===2&&s.valve>.5?HR:G;x.stroke(pu);txt(n,sx(i),ly+40,`600 12px ${MONO}`,'#8a9b90','center')});
+ txt('BAYVIEW INLET',sx(2)-40,92,`600 13px ${MONO}`,'#c9d6cd');txt(Math.round(s.p).toLocaleString('en-US')+' psig',sx(2)-40,114,`600 18px ${MONO}`,s.p>1000?HR:G);
+ if(s.valve>.5)txt('BLOCK VALVE CLOSED',sx(2)-40,206,`600 13px ${MONO}`,HR);
+ const L={0:[['15:00  DELIVERY TO TOSCO, RENTON',G],['ALL STATIONS NORMAL',G]],
+  1:[['15:00  DELIVERY TO TOSCO, RENTON',G],['SYS    HIST DB: NEW RECORDS (OLY02)',AMB],['15:10  SYS ERROR: HISTORICAL DB',AMB]],
+  2:[['15:17:43 TOSCO DELIVERY ENDED',G],['15:18:58 START WOODINVILLE #2: NOT EXECUTED',HR],['ALARM  ALLEN DISCHARGE 1,444 PSIG',HR]],
+  3:[['15:22:59 BAYVIEW BOOSTER PUMP DOWN',AMB],['15:24:53 BAYVIEW SHUTDOWN (UNCOMMANDED)',HR],['ALARM  BAYVIEW PRESSURE HIGH',HR],['BAYVIEW INLET BLOCK VALVE CLOSING',HR]],
+  4:[['15:24:53 BAYVIEW SHUTDOWN (UNCOMMANDED)',HR],['BAYVIEW INLET BLOCK VALVE CLOSED',HR],['15:28  BAYVIEW INLET 1,494 PSIG',HR],['15:29  BAYVIEW INLET 230 PSIG',AMB]],
+  5:[['15:44:30 OLY02 BACK ON LINE',G],['16 IN LINE: DOWN, PUMPS STOPPED',AMB],['BAYVIEW INLET BLOCK VALVE: CLOSED',AMB],['READY TO RESTART',G]],
+  7:[['16:11:22 BAYVIEW INLET VALVE REOPENED',G],['16:16:29 START PUMP CHERRY POINT',G],['16:29:22 LEAK DETECTION: ALERT',HR],['16:34:14 BLOCK VALVES CLOSED',AMB]]}[m]||[];
+ const ly0=260;x.fillStyle='#101612';x.fillRect(20,ly0,PW-40,PH-ly0-20);txt('EVENT LOG',34,ly0+28,`600 14px ${MONO}`,G);
+ L.forEach(([l,c],i)=>{if(m>=2&&m<=4&&b.bt<.35*i)return;txt(l,34,ly0+64+i*34,`600 15px ${MONO}`,c)});
+ if(m>=2&&m<=4){x.save();x.globalAlpha=.85;x.fillStyle='#000';x.fillRect(0,46,PW,206);x.restore();const bl=Math.sin(t*4)>0;txt('NOT RESPONDING',PW/2,150,`600 30px ${MONO}`,bl?HR:'#7a2a24','center');txt('commands are not being executed',PW/2,182,`400 14px ${MONO}`,'#c9d6cd','center');if(m>2)cap('Still logging. On screen?',PW-260,PH-80,240,'#fff','700 18px "Comic Neue"')}
+ if(m===1)cap('Database work on the live system',PW-300,ly0+150,280,'#fff','700 18px "Comic Neue"');
+}
+function belPlant(s,t,b){x.fillStyle='#bfe3f2';x.fillRect(0,0,PW,250);x.fillStyle=dots('rgba(31,111,163,.18)',9,2);x.fillRect(0,0,PW,250);
+ const gr=P('M0 250 Q160 230 300 252 T604 244 L604 672 L0 672 Z');x.fillStyle='#8fbf6a';x.fill(gr);x.save();x.clip(gr);x.fillStyle='#9a7650';x.fillRect(0,330,PW,400);x.fillStyle=dots('rgba(60,30,10,.3)',7,2);x.fillRect(0,330,PW,400);x.restore();ink(gr,4);ink(P('M0 330 L604 330'),3);
+ // park trees
+ [[60,228],[120,214],[470,220],[540,232],[400,212]].forEach(([a,c],i)=>{ink(P(`M${a} ${c} L${a} ${c+30}`),6);shape(E(a,c-18,26,30),'#3f8f4a','rgba(0,0,0,.25)')});
+ // creek across the park
+ const ck=P('M0 300 Q150 280 300 296 T604 288 L604 312 Q450 318 300 318 T0 322 Z');x.fillStyle='#5fa8d8';x.fill(ck);ink(ck,3);txt('WHATCOM CREEK',20,350,'18px Bangers',INK);
+ // pipe underground
+ const py=470,col=s.p>1000?RED:s.p>400?'#f0a030':'#6fbf73';x.fillStyle=col;x.fillRect(0,py-14,PW,28);ink(R(-4,py-14,PW+8,28),4);
+ txt(Math.round(s.p).toLocaleString('en-US')+' PSIG',40,py+48,'22px Bangers',INK);
+ // damage
+ ink(P(`M232 ${py-14} Q250 ${py-4} 268 ${py-14}`),4,INK);if(b.beat.cover)cap('1994 damage, never dug up',150,py+60,250,'#fff','700 18px "Comic Neue"');
+ // Bayview valve at right
+ x.save();x.translate(548,py);const v=P('M-22 -18 L22 18 L22 -18 L-22 18 Z');x.fillStyle=s.valve>.5?RED:'#9a9a9a';x.fill(v);ink(v,4);x.restore();txt('BAYVIEW',548,py+48,'18px Bangers',INK,'center');
+ // pump at left
+ shape(E(30,py,22,22),s.pump>.5?'#fff':'#bbb','rgba(0,0,0,.3)');if(s.pump>.5){x.save();x.translate(30,py);x.rotate(t*6);ink(P('M-12 0 L12 0 M0 -12 L0 12'),3);x.restore()}
+ if(s.leak>0){x.fillStyle='#f0b030';const top=lerp(py,300,cl(s.leak*1.6));x.fillRect(244,top,16,py-top);x.fillStyle='rgba(240,176,48,.85)';const w=200*cl(s.leak);x.beginPath();x.ellipse(252,304,w,12,0,0,7);x.fill();ink(P(`M240 ${py-14} L252 ${py-30} L246 ${py-44}`),3,RED);
+  for(let i=0;i<6;i++)puff(160+i*40+Math.sin(t+i)*6,262-((t*20+i*14)%40),10,.5*s.leak);if(!s.fire)cap('gasoline in the creek',40,370,220,'#fff','700 18px "Comic Neue"')}
+ if(s.fire>.5){glow2(300,250,260);for(let i=0;i<7;i++)burst(60+i*80,270,22,48+12*Math.sin(t*6+i),9,i%2?'#ff9a3d':YEL,i+11);sfx('WHOOOM',300,160,70,-.06,YEL,b.k)}
+ if(b.sfx==='CLANG!')sfx('CLANG!',470,420,50,.1,YEL,b.k);if(b.sfx==='KRAK!')sfx('KRAK!',300,410,58,-.1,YEL,b.k);if(b.sfx==='TAP TAP'){const lp=R(380,120,150,90,6);shape(lp,'#ddd');x.fillStyle='#1b2a20';x.fillRect(392,130,126,62);txt('DB',455,170,`600 22px ${MONO}`,G,'center');sfx('TAP TAP',455,96,30,.06,'#fff',b.k);cap('Renton control center',320,220,260,'#fff','700 16px "Comic Neue"')}
+ if(b.fix){stamp('TESTED UNDER REAL CONDITIONS',PW/2,620,INK,-.04,26);stamp('DUG UP AND CHECKED',250,410,RED,-.06,22)}}
+
+// ---- Apollo 13 ----
+function apoScreen(s,t,b){const m=s.mode;
+ if(m===1){hmi(PW,PH,'GROUND TEST · O2 TANK 2 DETANKING',t);gauge(170,260,120,'HEATER TEMP',80,0,80,'°F  (top of scale)',AMB);
+  txt('HEATERS',360,190,`600 15px ${MONO}`,'#8a9b90');txt('ON',360,224,`600 28px ${MONO}`,AMB);txt('ELAPSED',360,280,`600 15px ${MONO}`,'#8a9b90');txt(Math.min(8,1+Math.floor(b.bt*2.5))+' H',360,314,`600 28px ${MONO}`,G);
+  x.fillStyle='#101612';x.fillRect(24,440,PW-48,170);txt('The gauge cannot read above 80°F.',40,486,`600 16px ${MONO}`,'#c9d6cd');txt('Inside the tank: believed > 1,000°F.',40,520,`600 16px ${MONO}`,HR);txt('(as the Review Board found)',40,556,`400 13px ${MONO}`,'#5c6b62');cap('Pegged, and nobody can tell',PW-290,120,270,'#fff','700 18px "Comic Neue"');return}
+ if(m===7){hmi(PW,PH,'COMPONENT RATING CHECK',t);[['TANK HEATERS','65 V DC','OK',G],['THERMOSTATIC SWITCHES','28 V DC','MISMATCH',HR],['TEST TEMP GAUGE','0–80°F','TOO NARROW',HR],['O2 TANKS','2 → 3','ADDED',G]].forEach(([a,v,r,c],i)=>{const y=96+i*74;x.fillStyle='#121815';x.fillRect(24,y,PW-48,60);txt(a,40,y+26,`600 15px ${MONO}`,'#c9d6cd');txt(v,40,y+48,`400 14px ${MONO}`,'#8a9b90');txt(r,PW-44,y+38,`600 18px ${MONO}`,c,'right')});stamp('CHECK THE PARTS, NOT JUST THE STEPS',PW/2,PH-40,G,-.04,24);return}
+ hmi(PW,PH,'MISSION CONTROL · EECOM',t);
+ vbar(60,100,54,220,'O2 TK1',s.t1/1000,s.t1<600?HR:G);vbar(150,100,54,220,'O2 TK2',s.t2/1000,s.t2<100?HR:G);txt('psia',130,370,`400 13px ${MONO}`,'#8a9b90','center');
+ [1,2,3].forEach(i=>lamp(270,120+(i-1)*48,'FUEL CELL '+i,(i===2&&s.fc>=1)||(i!==2&&s.fc>=3),G));
+ txt('MAIN BUS B',270,290,`600 14px ${MONO}`,'#c9d6cd');txt(s.bus.toFixed(1)+' V',270,322,`600 24px ${MONO}`,s.bus<26.5?HR:G);
+ const al=m>=2&&m<=4;lamp(430,290,'MASTER',al,HR,1,t);
+ x.fillStyle='#101612';x.fillRect(24,420,PW-48,190);
+ const lines={2:['55:54  CRYO STIR','MASTER ALARM','MAIN BUS B UNDERVOLT','O2 TK2 PRESS → 0'],3:['O2 TK2 PRESS 0','O2 TK1 PRESS FALLING','FC 1 / FC 3 O2 FLOW LOW','... dozens more'],4:['CLOSE REAC VALVE FC 3','CLOSE REAC VALVE FC 1','O2 TK1 PRESS STILL FALLING'],5:['CM POWERED DOWN','CREW IN LUNAR MODULE','CM ENTRY BATTERIES SAVED'],6:[]}[m]||['ALL NOMINAL'];
+ lines.forEach((l,i)=>txt(l,40,456+i*34,`600 15px ${MONO}`,i===lines.length-1&&m!==5?AMB:'#c9d6cd'));
+ if(m===3){const q=rng(3);for(let i=0;i<30;i++){const bl=Math.sin(t*9+i)>0;x.fillStyle=bl?(q()<.5?HR:AMB):'#2a1e12';x.fillRect(420+(i%6)*24,110+Math.floor(i/6)*22,18,12)}}
+ if(m===6){x.fillStyle='#101612';x.fillRect(24,420,PW-48,190);txt('ENTRY BATTERY CURRENT',40,450,`600 14px ${MONO}`,'#c9d6cd');const f=cl(.25+b.bt*.12,0,.86);x.fillStyle=G;x.fillRect(40,466,(PW-80)*f,30);x.fillStyle=HR;x.fillRect(40+(PW-80)*.9,460,4,42);txt('LIMIT',40+(PW-80)*.9,520,`600 12px ${MONO}`,HR,'center');
+  ['1 GUIDANCE','2 TELEMETRY','3 HEATERS ...','N ENTRY'].forEach((l,i)=>txt((b.bt>i*.8?'✓ ':'· ')+l,40+i*130,580,`600 14px ${MONO}`,b.bt>i*.8?G:'#5c6b62'));cap('One switch at a time',PW-250,360,230,'#fff','700 18px "Comic Neue"')}
+ if(m===3&&!b.fix)cap('Instruments? Or real?',40,380,230,'#fff','700 18px "Comic Neue"')}
+function apoPlant(s,t,b){const m=s.mode;x.fillStyle='#14183a';x.fillRect(0,0,PW,PH);const q=rng(21);for(let i=0;i<70;i++){x.fillStyle='rgba(255,255,255,.8)';x.fillRect(q()*PW,q()*PH,2,2)}
+ if(m<=1){x.fillStyle='#d8d2c0';x.fillRect(0,560,PW,112);ink(P('M0 560 L604 560'),4);txt('GROUND TEST',30,610,'26px Bangers',INK)}
+ else{x.beginPath();x.arc(530,90,48,0,7);x.fillStyle='#ccc';x.fill();ink(E(530,90,48,48),3)}
+ // Service Module cutaway
+ const sm=R(160,230,260,300,6);shape(sm,'#d9dde2','rgba(0,0,0,.25)',R(330,230,90,300));
+ const cm=P('M160 230 L290 120 L420 230 Z');shape(cm,'#e8e8e8','rgba(0,0,0,.2)');txt('CM',290,200,'22px Bangers',INK,'center');txt('SERVICE MODULE',290,560,'20px Bangers','#fff','center');
+ // tanks
+ [[230,330,'1'],[350,330,'2']].forEach(([a,c,n],i)=>{const gone=i===1&&m>=2&&m!==7;if(gone){x.save();x.globalAlpha=.6;ink(P(`M${a-30} ${c-20} L${a-6} ${c+6} L${a-26} ${c+30} M${a+30} ${c-24} L${a+10} ${c+4} L${a+26} ${c+34}`),4,RED);x.restore();return}
+  shape(E(a,c,44,44),'#f4f4f4','rgba(0,0,0,.25)');txt('O2',a,c-4,'20px Bangers',INK,'center');txt('TANK '+n,a,c+18,`600 12px ${MONO}`,INK,'center');
+  if(i===1&&s.heat>0){x.save();x.globalAlpha=.25+.5*s.heat*(.7+.3*Math.sin(t*6));x.fillStyle='#ff5a2a';x.beginPath();x.arc(a,c,38,0,7);x.fill();x.restore();ink(P(`M${a-20} ${c+28} q8 -10 16 0 q8 10 16 0`),3,RED)}});
+ if(m===7){shape(E(290,450,40,40),'#fff3b0','rgba(0,0,0,.2)');txt('TANK 3',290,456,'18px Bangers',INK,'center');stamp('REDESIGNED HEATERS · 3RD TANK',PW/2,640,YEL,-.04,24)}
+ if(s.boom>.5){glow2(380,330,200);burst(380,330,50,100,14,'#ff9a3d',5);burst(380,330,28,56,10,YEL,6);sfx('BANG!',420,180,70,-.1,YEL,b.k);const pnl=R(430+b.bt*120,300-b.bt*80,40,140,3);x.save();x.translate(450+b.bt*120,370-b.bt*80);x.rotate(b.bt*2);x.translate(-450-b.bt*120,-370+b.bt*80);shape(pnl,'#bbb');x.restore()}
+ if(s.vent>.05){for(let i=0;i<8;i++){const f=(t*.5+i/8)%1;puff(420+f*170,300+Math.sin(i*2)*60+f*20,10+f*24,s.vent*(1-f))}if(m===3||m===4)cap('Venting gas',440,470,140,'#fff','700 18px "Comic Neue"')}
+ if(s.lm>.5){const lm=P('M200 560 L380 560 L360 620 L220 620 Z');shape(lm,'#e2c070','rgba(0,0,0,.3)');ink(P('M220 620 L190 660 M360 620 L390 660'),5);txt('LUNAR MODULE',290,598,'18px Bangers',INK,'center');if(m===5)cap('Lifeboat',40,600,120,YEL,'700 18px "Comic Neue"')}
+ if(m===6){const bt=R(250,52,80,46,6);shape(bt,'#ddd');x.fillStyle=G;x.fillRect(258,60,56*cl(.3+b.bt*.1),30);x.fillStyle=INK;x.fillRect(330,66,8,18);txt('ENTRY BATTERY',290,42,'16px Bangers','#fff','center')}
+ if(b.sfx==='ZZT!')sfx('ZZT!',350,250,50,.1,YEL,b.k);if(b.sfx==='CLICK')sfx('CLICK',160,180,40,-.1,'#fff',b.k)}
+
+// ---- Bellbrook oxygen mix-up ----
+function gasScreen(s,t,b){const m=s.mode;
+ if(m===6){hmi(PW,PH,'BEFORE GAS FLOWS · CHECKLIST',t);[['Label says MEDICAL OXYGEN','✓',G],['Fitting connected unchanged','✓',G],['Second person verified','✓',G],['Vessel that would not connect','RETURNED',AMB]].forEach(([a,v,c],i)=>{const y=100+i*80;x.fillStyle='#121815';x.fillRect(24,y,PW-48,62);txt(a,42,y+38,`600 16px ${MONO}`,'#c9d6cd');txt(v,PW-44,y+38,`600 20px ${MONO}`,c,'right')});stamp('THE FITTING IS THE SAFEGUARD',PW/2,PH-60,G,-.04,26);return}
+ hmi(PW,PH,'MEDICAL GAS ALARM PANEL',t);txt('(illustrative)',PW-18,70,`400 12px ${MONO}`,'#5c6b62','right');
+ const lp=s.sup>.3?52:lerp(30,52,s.sup/.3);gauge(170,250,110,'OXYGEN LINE',lp,0,80,'psig',lp<42?AMB:G,42);
+ const low=s.sup<.3;lamp(330,160,'NORMAL',!low,G);lamp(330,214,'LOW SUPPLY',low,HR,1,t);lamp(330,268,'RESERVE IN USE',low,AMB);
+ vbar(470,320,46,120,'SUPPLY',s.sup,s.sup<.3?HR:G);
+ x.fillStyle='#101612';x.fillRect(24,470,PW-48,140);txt('WHAT THIS PANEL MEASURES',40,500,`600 14px ${MONO}`,'#8a9b90');txt('Line pressure:  YES',40,534,`600 16px ${MONO}`,G);txt('Which gas is in the line:  NO',40,566,`600 16px ${MONO}`,m>=4?HR:'#c9d6cd');
+ if(m===4||m===5)cap('All normal?',PW-230,360,190,'#fff','700 20px "Comic Neue"');if(b.sfx==='BEEP BEEP')sfx('BEEP BEEP',PW-150,120,38,.08,YEL,b.k)}
+function gasPlant(s,t,b){const m=s.mode;x.fillStyle='#e9e1d0';x.fillRect(0,0,PW,PH);x.fillStyle=dots('rgba(20,20,20,.12)',9,2);x.fillRect(0,0,PW,PH);x.fillStyle='#c9bda5';x.fillRect(0,520,PW,152);ink(P('M0 520 L604 520'),4);
+ // vessels
+ const V=[['MEDICAL OXYGEN','#3d9a4f'],['MEDICAL OXYGEN','#3d9a4f'],['NITROGEN · INDUSTRIAL','#555'],['MEDICAL OXYGEN','#3d9a4f']];
+ V.forEach(([lab,c],i)=>{const a=40+i*78,isN=i===2;if(isN&&m===6)return;const v=R(a,300,62,220,26);shape(v,'#cfd4d8','rgba(0,0,0,.3)',R(a+36,300,26,220));const lb=R(a+6,390,50,70,3);x.fillStyle=c;x.fill(lb);ink(lb,2);x.save();x.translate(a+31,425);x.rotate(-Math.PI/2);txt(isN?'N2':'O2',0,7,'22px Bangers','#fff','center');x.restore();
+  if(isN&&s.sel>.5){ink(R(a-6,294,74,232,30),4,RED)}});
+ if(m===1||b.beat.cover)cap('Supposed to be 4 x oxygen',40,240,260,'#fff','700 18px "Comic Neue"');
+ // manifold + pipe to resident
+ const pipeCol=s.n2>.5?'#8a8a8a':'#69b7e3';ink(P('M360 260 L520 260 L520 140'),14);ink(P('M360 260 L520 260 L520 140'),8,pipeCol);
+ const mf=R(340,236,44,50,4);shape(mf,YEL);txt('O2',362,268,'16px Bangers',INK,'center');
+ // resident
+ const bed=R(400,120,190,40,6);shape(bed,'#fff');ink(P('M410 160 L410 200 M580 160 L580 200'),5);x.beginPath();x.arc(440,112,18,0,7);x.fillStyle=s.harm>.5?'#b9c7d8':'#f0c9a8';x.fill();ink(E(440,112,18,18),3);ink(P('M520 140 Q480 120 452 118'),4,pipeCol);txt('RESIDENT',495,226,'18px Bangers',INK,'center');
+ if(s.n2>.5){for(let i=0;i<4;i++){const f=(t*.6+i/4)%1;puff(lerp(380,520,f),260-f*120,8,.7)}cap('Nitrogen, not oxygen',380,40,210,'#fff','700 18px "Comic Neue"')}
+ // fitting close-up
+ if(s.fit>.5){const cx=250,cy=150;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,92,0,7);x.fill();ink(E(cx,cy,92,92),4);
+  if(s.fit<1.5){shape(R(cx-70,cy-18,56,36,4),'#9a9a9a');txt('N2',cx-42,cy+7,'18px Bangers','#fff','center');shape(R(cx+14,cy-24,56,48,4),'#3d9a4f');txt('O2',cx+42,cy+8,'18px Bangers','#fff','center');ink(P(`M${cx-14} ${cy-10} L${cx+14} ${cy+10} M${cx-14} ${cy+10} L${cx+14} ${cy-10}`),4,RED);txt("DOESN'T FIT",cx,cy+64,'20px Bangers',RED,'center')}
+  else{shape(R(cx-70,cy-18,56,36,4),'#9a9a9a');shape(R(cx-18,cy-20,40,40,4),'#3d9a4f');shape(R(cx+20,cy-24,50,48,4),'#3d9a4f');const w=P(`M${cx-40} ${cy+60} L${cx+10} ${cy+10} L${cx+24} ${cy+22} L${cx-26} ${cy+72} Z`);shape(w,'#bbb');txt('FITTING SWAPPED',cx,cy-56,'20px Bangers',RED,'center')}
+  ink(P('M250 242 L196 300'),3)}
+ if(b.sfx==='HSSSS')sfx('HSSSS',300,470,50,-.06,'#fff',b.k);
+ if(b.fix){stamp('RETURNED TO SUPPLIER',200,600,RED,-.05,28);stamp('STORED APART',470,600,INK,.04,24)}}
+
 function hiddenPlant(t){x.fillStyle='#cfc8b6';x.fillRect(0,0,PW,PH);x.fillStyle=dots('rgba(20,20,20,.28)',8,2.2);x.fillRect(0,0,PW,PH);const wob=Math.sin(t*2)*4;x.save();x.translate(PW/2,PH/2-60+wob);x.font='300px Bangers';x.textAlign='center';x.lineWidth=14;x.strokeStyle=INK;x.lineJoin='round';x.fillStyle=INK;x.fillText('?',8,108);x.strokeText('?',0,100);x.fillStyle='#fff';x.fillText('?',0,100);x.restore();cap('Hidden until you make your call.',PW/2-170,PH/2+90,340,YEL,'700 22px "Comic Neue"');cap('The real crew only had the screen.',PW/2-170,PH/2+150,340,'#fff','700 19px "Comic Neue"')}
-const R2={tmi:[tmiScreen,tmiPlant],ukr:[ukrScreen,ukrPlant],stx:[stxScreen,stxPlant],mac:[macScreen,macPlant]};
+const R2={tmi:[tmiScreen,tmiPlant],ukr:[ukrScreen,ukrPlant],bel:[belScreen,belPlant],stx:[stxScreen,stxPlant],apo:[apoScreen,apoPlant],mac:[macScreen,macPlant],gas:[gasScreen,gasPlant]};
 
 // ================= page state =================
 let ci=0,bi=0,beatT=0,prevS=null,choices={};
