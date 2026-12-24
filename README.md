@@ -8,6 +8,11 @@ Live at: **https://clarkngo.github.io/scripted-ot/**
 
 **Teaching with it:** see the [Instructor Guide](INSTRUCTOR_GUIDE.md) for a module map, a 50-minute lesson plan, discussion questions, and a starter rubric.
 
+
+## Shadow theater
+
+[Shadow theater of incidents](https://clarkngo.github.io/animation-styles/shadow-theater/) retells Ukraine 2015, Stuxnet, NotPetya at Maersk and Colonial Pipeline as narrated shadow-puppet plays. It lives in the animation-styles repo; the motion-comic replays in `replays/` started there too.
+
 ## What's in it
 
 - [`index.html`](index.html) — homepage: explains the four-part module structure and links all ten modules.
