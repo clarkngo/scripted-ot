@@ -891,3 +891,11 @@ section.block { scroll-margin-top: 1rem; }
   margin-bottom: 1.5rem;
 }
 .replay-grid .replay-link { margin: 0; }
+
+/* Header nav: tighter spacing and wrapping on phones, so the theme button keeps its size */
+@media (max-width: 480px) {
+  .site-nav { flex-wrap: wrap; row-gap: 0.5rem; }
+  .site-nav a, #theme-toggle { margin-left: 0.9rem; }
+  .site-nav > :first-child { margin-left: 0; }
+  #theme-toggle { white-space: nowrap; }
+}

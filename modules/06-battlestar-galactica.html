@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module 06 — Battlestar Galactica: Air-Gap Bypass &amp; Supply-Chain Compromise | ScriptedOT</title>
 <meta name="description" content="Battlestar Galactica (2004) grounded in the 2017 NotPetya/Maersk attack, mapped to IEC 62443 segmentation and NIST SP 800-161 supply-chain risk management.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScriptedOT">
+<meta property="og:title" content="Module 06 — Battlestar Galactica: Air-Gap Bypass &amp; Supply-Chain Compromise | ScriptedOT">
+<meta property="og:description" content="Battlestar Galactica (2004) grounded in the 2017 NotPetya/Maersk attack, mapped to IEC 62443 segmentation and NIST SP 800-161 supply-chain risk management.">
+<meta property="og:url" content="https://clarkngo.github.io/scripted-ot/modules/06-battlestar-galactica.html">
+<meta property="og:image" content="https://clarkngo.github.io/scripted-ot/assets/comics/thumbs/06-battlestar.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>(function(){try{var t=localStorage.getItem('scriptedot-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -15,6 +22,7 @@
     <div class="brand">ScriptedOT <span>// cyber-physical training modules</span></div>
     <nav class="site-nav">
       <a href="../index.html">Index</a>
+      <a href="../replays/">Replays</a>
       <a class="gh-stars" href="https://github.com/clarkngo/scripted-ot" target="_blank" rel="noopener">
         <span>GitHub</span><span class="gh-count" hidden><svg class="gh-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.3l-4.5 2.4.9-5L.8 6.2l5-.7z"/></svg><span class="gh-n"></span></span>
       </a>
@@ -126,7 +134,7 @@
 
 
     <h3 class="sub">Real-World Incident Precedent</h3>
-    <p>The <strong>NotPetya attack of June 27, 2017</strong> is an unusually close real-world match. Attackers compromised the auto-update mechanism of a widely used Ukrainian accounting package (M.E.Doc) and used it to distribute self-propagating malware that leveraged stolen credentials and NSA-derived exploits (EternalBlue/EternalRomance) to spread across networks with no further human action required. Global shipping company Maersk lost approximately 4,000 servers and 45,000 PCs across 130 countries within roughly seven minutes of the malware executing. Maersk's full recovery was made possible specifically because one domain controller, in a Ghana office, had been offline during a power outage at the exact moment of infection — preserving an uninfected copy of Active Directory. This is close to a literal real-world instance of "the unnetworked ship survives."</p>
+    <p>The <strong>NotPetya attack of June 27, 2017</strong> is an unusually close real-world match. Attackers compromised the auto-update mechanism of a widely used Ukrainian accounting package (M.E.Doc) and used it to distribute self-propagating malware that leveraged stolen credentials and NSA-derived exploits (EternalBlue/EternalRomance) to spread across networks with no further human action required. Global shipping company Maersk lost approximately 4,000 servers and 45,000 PCs across 130 countries within minutes of the malware executing. Maersk's full recovery was made possible specifically because one domain controller, in a Ghana office, had been offline during a power outage at the exact moment of infection — preserving an uninfected copy of Active Directory. This is close to a literal real-world instance of "the unnetworked ship survives."</p>
 
     <h3 class="sub">Cinematic vs. Reality Matrix</h3>
     <div class="table-scroll">
@@ -143,7 +151,7 @@
         <tr>
           <td>Time to Impact</td>
           <td>Fleet-wide simultaneous disablement within the miniseries' opening timeframe — effectively immediate.</td>
-          <td>Maersk's global infrastructure was destroyed within approximately seven minutes of execution — an unusually close real-world match to the show's near-instant cascading failure.</td>
+          <td>NotPetya spread across Maersk's global network within minutes of execution — an unusually close real-world match to the show's near-instant cascading failure.</td>
         </tr>
         <tr>
           <td>Operator Visibility</td>
@@ -177,7 +185,7 @@
       </thead>
       <tbody>
         <tr><td>Fleet combat-ready networked ships</td><td>~100% of networked fleet</td><td>Effectively 0% of networked ships combat-capable; 1 non-networked ship unaffected</td></tr>
-        <tr><td>Maersk domain infrastructure availability</td><td>Full IT availability</td><td>Full domain infrastructure loss within ~7 minutes across affected networks; recovery took roughly 10 days working around the clock from the single surviving domain controller</td></tr>
+        <tr><td>Maersk domain infrastructure availability</td><td>Full IT availability</td><td>Full domain infrastructure loss within minutes across affected networks; rebuilding about 4,000 servers and 45,000 PCs took roughly 10 days working around the clock from the single surviving domain controller</td></tr>
       </tbody>
     </table>
     </div>

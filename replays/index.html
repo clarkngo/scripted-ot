@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Screen vs. Plant: incident replays | ScriptedOT</title>
-<meta name="description" content="Motion-comic replays of seven real incidents from ScriptedOT: what the operators' screen showed, next to what the plant was actually doing.">
+<meta name="description" content="Motion-comic replays of nine real incidents from ScriptedOT: what the operators' screen showed, next to what the plant was actually doing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScriptedOT">
+<meta property="og:title" content="Screen vs. Plant: incident replays | ScriptedOT">
+<meta property="og:description" content="Motion-comic replays of nine real incidents from ScriptedOT: what the operators' screen showed, next to what the plant was actually doing.">
+<meta property="og:url" content="https://clarkngo.github.io/scripted-ot/replays/">
+<meta property="og:image" content="https://clarkngo.github.io/scripted-ot/assets/og/replays.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -110,8 +117,8 @@ canvas{touch-action:pan-y;-webkit-user-select:none;user-select:none}
  <h1>Screen vs. Plant</h1>
  <nav class="cases" id="cases" aria-label="Incidents"></nav>
  <details class="about"><summary>About</summary><div class="pop">
-  <p>Motion-comic replays of seven real incidents from <a href="../">ScriptedOT</a>. The left panel shows what the operators' screen said. The right panel shows what the plant was actually doing. In each case there is one beat where you make the call from the screen alone, before you see what the real crew did.</p>
-  <p>The facts come from ScriptedOT's "The Plant" sections for Modules 02, 04, 05, 08, 09 and 10 and the primary sources they cite. Each case's source line says where any detail beyond the module comes from, and which on-screen text is illustrative. The art is original and drawn in code. It shows mechanisms, not exact plant layouts.</p>
+  <p>Motion-comic replays of nine real incidents from <a href="../">ScriptedOT</a>. The left panel shows what the operators' screen said. The right panel shows what the plant was actually doing. In each case there is one beat where you make the call from the screen alone, before you see what the real crew did.</p>
+  <p>The facts come from ScriptedOT's "The Plant" sections for Modules 01, 02, 03, 04, 05, 08, 09 and 10 and the primary sources they cite. Each case's source line says where any detail beyond the module comes from, and which on-screen text is illustrative. The art is original and drawn in code. It shows mechanisms, not exact plant layouts.</p>
   <p style="margin:0">Use the arrow keys, the Back and Next buttons, or swipe on the comic to move between beats. Started as the Comic Book style prototype in <a href="https://clarkngo.github.io/animation-styles/">animation styles</a>.</p>
  </div></details>
 </header>
@@ -171,6 +178,31 @@ function cursor(a,b){x.save();x.translate(a,b);const p=P('M0 0 L0 26 L7 20 L12 3
 
 // ================= CASES =================
 const CASES=[
+{id:'chn',num:'01',title:'Chernobyl Unit 4',sub:'26 April 1986',sector:'Nuclear',module:'01-chernobyl.html',modName:'Module 01 · Chernobyl',bg:'#e8c07a',
+ src:'Sources: ScriptedOT Module 01, IAEA INSAG-7 (1992) and the World Nuclear Association’s sequence of events, which give the times, power levels and the eight-rod margin here. The panel layout is illustrative.',
+ beats:[
+ {clock:'25 APRIL 1986 · 01:06',head:'Power down for a test',cover:1,s:{mode:0,pw:3200,orm:30,rods:.3,mcp:6,void:.1,az:0,boom:0},
+  scr:'Unit 4 starts lowering power for a safety test: can a coasting turbine power the cooling pumps for the seconds before the diesel generators take over?',plt:'An RBMK-1000: a graphite-moderated reactor cooled by boiling water in about 1,600 pressure tubes, with 211 control rods.'},
+ {clock:'25 APRIL · 14:00',head:'The test is pushed into the night',s:{mode:1,pw:1600,orm:30,rods:.35,mcp:6,void:.15,az:0,boom:0},
+  scr:'The emergency core cooling system is isolated, as the test procedure says. Then the Kiev grid controller asks Unit 4 to keep supplying electricity, and the test waits about nine hours.',plt:'The reactor runs at half power through the afternoon and evening. Without the delay, the day shift would have run the test.'},
+ {clock:'26 APRIL · 00:28',head:'Power falls almost to zero',s:{mode:2,pw:30,orm:12,rods:.7,mcp:6,void:.1,az:0,boom:0},sfx:'DROP',
+  scr:'As control passes to the automatic regulator, power drops to about 30 MWt instead of the 700 to 1,000 MWt the test called for. The operators pull rods out to bring it back.',plt:'At low power, xenon-135 builds up in the fuel and absorbs neutrons. Pulling rods to fight it leaves very few in the core.'},
+ {clock:'01:00 TO 01:22',head:'A margin nobody can see',s:{mode:3,pw:200,orm:8,rods:.92,mcp:8,void:.45,az:0,boom:0},
+  scr:'Power steadies at about 200 MWt, and the test goes ahead at that level. Extra cooling pumps are switched in. A later calculation put the reactivity margin at 01:22:30 at about eight rods; the procedures required at least 15.',plt:'With so few rods in and so much water flowing, the core sits close to boiling. In an RBMK at low power, more steam means more reactivity, not less.'},
+ {clock:'01:23 · DECISION POINT',head:'Your call: run the test now?',q:1,s:{mode:4,pw:200,orm:8,rods:.92,mcp:8,void:.45,az:0,boom:0},
+  scr:'You are at the panel. Power is steady at 200 MWt, well below the test procedure’s 700 MWt. The margin is under the 15-rod minimum, but there is no automatic trip on it, and the test has been waiting since the afternoon.',plt:'The core is in a state its designers never tested, and the shutdown rods have a flaw nobody in the room knows about.',
+  decide:{q:'What do you do?',opts:[
+   {t:'Run the test. Power is steady, nothing has tripped, and AZ-5 can always shut the reactor down.',real:1},
+   {t:'Do not run it. Below 15 rods the procedures say the reactor must be shut down, and the test was written for 700 MWt, not 200.',safe:1}],
+   real:'At 01:23:04 the turbine stop valves were closed and the test began. As the pumps powered by the slowing turbine ran down, less water flowed through the core and more of it boiled.'}},
+ {clock:'01:23:40',head:'AZ-5',s:{mode:5,pw:530,orm:8,rods:.6,mcp:4,void:.8,az:1,boom:0},sfx:'CLICK',
+  scr:'An operator presses AZ-5, the emergency shutdown button. Every control rod starts driving into the core.',plt:'Each rod has a graphite section below its absorber. As the rods enter, the graphite pushes water out of the bottom of the core first, adding reactivity where the core is most unstable.'},
+ {clock:'01:23:43 TO 01:24',head:'Two explosions',s:{mode:6,pw:9999,orm:0,rods:.6,mcp:0,void:1,az:1,boom:1},sfx:'BOOM',
+  scr:'Power excursion alarms. Power passes 530 MWt and keeps climbing. The operating log notes severe shocks and that the control rods have stopped moving.',plt:'Steam pressure destroys the reactor and a second explosion follows seconds later. Two plant workers die that night; 28 more die of acute radiation syndrome within weeks.'},
+ {clock:'THE FIX',head:'The shutdown must not start the accident',fix:1,s:{mode:7,pw:0,orm:30,rods:0,mcp:0,void:0,az:0,boom:0},
+  scr:'An automatic, operator-independent trip when the reactivity margin falls below its minimum, with the margin shown continuously instead of calculated after the fact.',plt:'RBMKs were modified after the accident: extra absorbers, changes to the control rods so a shutdown cannot add reactivity, and faster automatic shutdown.',
+  lesson:{cls:'Process / Reactor Design + Human Factors: a shutdown system that could start the excursion, and no interlock on reactivity margin',fix:['Trip the reactor automatically when the operating reactivity margin falls below the minimum, independent of the operators and the control system.','Design shutdown rods so that inserting them can never add reactivity under any coolant condition.','Display the reactivity margin to operators continuously, not as a figure calculated later.','Do not deviate from an approved test procedure without independent authorization; a test written for 700 MWt is not run at 200 MWt.'],std:['IAEA INSAG-7 (1992)','IEC 61511','IEC 61508']}}
+ ]},
 {id:'tmi',num:'02',title:'Three Mile Island',sub:'Unit 2 · 28 March 1979',sector:'Nuclear',module:'02-china-syndrome.html',modName:'Module 02 · The China Syndrome',bg:'#9fc5d8',
  src:'Sources: ScriptedOT Module 02 and the reports it cites, the Kemeny Commission Report (1979) and NRC NUREG-0600. The 4 a.m. start and the location near Harrisburg are from the Kemeny report.',
  beats:[
@@ -193,6 +225,29 @@ const CASES=[
  {clock:'THE FIX',head:'How the screen should have read',fix:1,s:{porv:1,cmd:0,vent:1,prz:.7,p:1600,hpi:1,al:3,core:.95,dmg:0},
   scr:'Measured valve position, shown separately from the command. A subcooling margin readout. A few ranked alarms in place of a flood.',plt:'A position sensor on the PORV reports the real state, and the procedure says never to cut High Pressure Injection on pressurizer level alone.',
   lesson:{cls:'Human Factors / HMI Alarm Interpretation + Process Design',fix:['Independent valve position telemetry on every safety-relevant valve, separate from the command signal.','A computed subcooling margin (the post-TMI Subcooling Margin Monitor) instead of inferring it from pressure and level.','Alarm rationalization: rank and suppress consequential alarms so first-out and safety-critical ones stay visible.','Procedure: never throttle ECCS/HPI on pressurizer level alone during a suspected loss of coolant.'],std:['ISA-18.2','NRC Reg. Guide 1.97','IEC 61511 Cl. 11.5']}}
+ ]},
+{id:'mar',num:'03',title:'Maroochy sewage',sub:'Queensland · February to April 2000',sector:'Wastewater',module:'03-jurassic-park.html',modName:'Module 03 · Jurassic Park',bg:'#a8d4a0',
+ src:'Sources: ScriptedOT Module 03, the Abrams & Weiss Maroochy Water Services case study (2008) and MITRE ATT&CK campaign C0020, which give the dates, the 46 occasions, the 800,000 liters and the four disabled alarms here. The SCADA screen and station names are illustrative.',
+ beats:[
+ {clock:'1999',head:'A sewage system that runs on radio',cover:1,s:{mode:0,flt:0,spill:0,car:0,rad:0},
+  scr:'Maroochy Shire’s sewage pumping stations report to central computers, and take commands from them, over a two-way radio system.',plt:'The radio-controlled SCADA equipment was installed by a contractor, Hunter Watertech.'},
+ {clock:'DECEMBER 1999',head:'An insider walks out',s:{mode:1,flt:0,spill:0,car:0,rad:0},
+  scr:'Nothing changes on the screen.',plt:'Vitek Boden, who worked for Hunter Watertech on the installation, resigns. He applies for a job with the shire council and is turned down. He knows the system, and he has engineering software built to configure it.'},
+ {clock:'FROM 9 FEBRUARY 2000',head:'Faults that keep coming back',s:{mode:2,flt:1,spill:.1,car:1,rad:1},sfx:'BZZT',
+  scr:'Pumps are not running when they should. Alarms are not reaching the central computer. Communication with some pumping stations drops out.',plt:'Boden is sending radio commands, with falsified addresses, so the stations take them as genuine. No one is checking where a command comes from.'},
+ {clock:'WEEKS LATER · DECISION POINT',head:'Your call: faults or something else?',q:1,s:{mode:3,flt:2,spill:.25,car:1,rad:1},
+  scr:'The faults keep coming back after each fix. The system is new, the contractor is still working on it, and nothing on the screen says anyone else is on the network.',plt:'Every “fault” is a command from a laptop and a radio somewhere in the shire.',
+  decide:{q:'You run the system. What do you do?',opts:[
+   {t:'Keep treating them as faults. A new radio system with installation problems is the obvious explanation.',real:1},
+   {t:'Treat it as a possible attack too: log and inspect the radio traffic, and look for commands no station or operator should have sent.',safe:1}],
+   real:'For weeks the events looked like malfunctions and were handled as technical faults. Proving they were deliberate took close monitoring of the radio traffic and, in the end, the evidence found when the attacker was caught.'}},
+ {clock:'FEBRUARY TO APRIL',head:'800,000 liters',s:{mode:4,flt:2,spill:1,car:1,rad:1},sfx:'SPLOSH',
+  scr:'The fault log keeps growing. On at least 46 occasions, the commands come from outside.',plt:'About 800,000 liters of raw sewage spill into local parks, rivers and the grounds of a hotel.'},
+ {clock:'23 APRIL 2000',head:'Alarms off, then a traffic stop',s:{mode:5,flt:3,spill:1,car:2,rad:1},sfx:'WEE-OO',
+  scr:'Alarms at four pumping stations are disabled, so they can no longer notify the central computer.',plt:'Police stop Boden’s car. Inside are a laptop, a two-way radio and a control device. He is convicted in 2001 and jailed for two years.'},
+ {clock:'THE FIX',head:'Check who is giving the order',fix:1,s:{mode:6,flt:0,spill:0,car:0,rad:0},
+  scr:'Every command to a field station is authenticated and logged, and a command from an unknown source raises an alarm instead of being obeyed.',plt:'When someone who knows the system leaves, their access and the tools that can configure it are reviewed and revoked.',
+  lesson:{cls:'Network/Cyber (insider knowledge) + Process Design: unauthenticated radio commands to field equipment',fix:['Authenticate commands to remote field equipment, so a radio that is not part of the system cannot be obeyed.','Log all command traffic and alarm on commands from unexpected sources or addresses.','When repeated faults have no clear cause, consider deliberate interference alongside equipment failure.','Revoke access and recover configuration tools when contractors and staff leave, and limit who holds them.'],std:['IEC 62443-4-2','IEC 62443-3-3','NIST SP 800-82 Rev. 3']}}
  ]},
 {id:'ukr',num:'04',title:'Ukraine grid',sub:'23 December 2015',sector:'Energy',module:'04-die-hard-4.html',modName:'Module 04 · Live Free or Die Hard',bg:'#f3c96a',
  src:'Sources: ScriptedOT Module 04. The date (23 December 2015) and time of day are from the SANS ICS and E-ISAC analysis of the attack (March 2016). The phishing message and login records on the screen are illustrative.',
@@ -608,8 +663,81 @@ function gasPlant(s,t,b){const m=s.mode;x.fillStyle='#e9e1d0';x.fillRect(0,0,PW,
  if(b.sfx==='HSSSS')sfx('HSSSS',300,470,50,-.06,'#fff',b.k);
  if(b.fix){stamp('RETURNED TO SUPPLIER',200,600,RED,-.05,28);stamp('STORED APART',470,600,INK,.04,24)}}
 
+// ---- Chernobyl ----
+function chnScreen(s,t,b){const m=s.mode;
+ if(m===7){hmi(PW,PH,'TRIP LOGIC · REACTIVITY MARGIN',t);x.fillStyle='#121815';x.fillRect(24,90,PW-48,150);txt('OPERATING REACTIVITY MARGIN',40,124,`600 15px ${MONO}`,'#c9d6cd');txt('LIVE',PW-44,124,`600 15px ${MONO}`,G,'right');
+  const f=.5+.04*Math.sin(t);x.fillStyle='#2a3a30';x.fillRect(40,150,PW-80,30);x.fillStyle=G;x.fillRect(40,150,(PW-80)*f,30);x.fillStyle=HR;x.fillRect(40+(PW-80)*.25,144,4,42);txt('15-ROD MINIMUM → AUTOMATIC TRIP',40+(PW-80)*.25,206,`600 13px ${MONO}`,HR,'center');
+  [['Margin below minimum','TRIP, NO OVERRIDE',HR],['Shutdown rods add reactivity','NEVER (REDESIGNED)',G],['Test outside approved power','NOT AUTHORIZED',AMB]].forEach(([a,v,c],i)=>{const y=280+i*74;x.fillStyle='#121815';x.fillRect(24,y,PW-48,60);txt(a,40,y+36,`600 15px ${MONO}`,'#c9d6cd');txt(v,PW-44,y+36,`600 15px ${MONO}`,c,'right')});stamp('THE SHUTDOWN MUST NOT START IT',PW/2,PH-40,G,-.04,24);return}
+ hmi(PW,PH,'UNIT 4 · REACTOR CONTROL PANEL',t);
+ const pw=s.pw,over=pw>3300;txt('THERMAL POWER',40,96,`600 14px ${MONO}`,'#8a9b90');
+ const shown=over?(Math.sin(t*20)>0?'OFF SCALE':'-----'):Math.round(pw).toLocaleString('en-US')+' MWt';txt(shown,40,140,`600 38px ${MONO}`,over||pw>500&&m>=5?HR:pw<100?AMB:G);
+ // rod mimic
+ txt('CONTROL RODS IN CORE',330,96,`600 14px ${MONO}`,'#8a9b90');const q=rng(7);for(let i=0;i<64;i++){const c=i%8,r=Math.floor(i/8),inn=q()>s.rods;x.fillStyle=inn?G:'#26302a';x.fillRect(330+c*30,110+r*20,22,14)}
+ txt('MAIN CIRCULATION PUMPS',40,200,`600 14px ${MONO}`,'#8a9b90');for(let i=0;i<8;i++){x.beginPath();x.arc(52+i*30,226,10,0,7);x.fillStyle=i<s.mcp?G:'#26302a';x.fill()}
+ x.fillStyle='#101612';x.fillRect(24,290,PW-48,150);txt('REACTIVITY MARGIN',40,322,`600 14px ${MONO}`,'#8a9b90');
+ if(m<=1){txt(Math.round(s.orm)+' rods',40,364,`600 26px ${MONO}`,G)}else{txt('?? rods',40,364,`600 26px ${MONO}`,AMB);txt('no live readout · calculated by SKALA',40,394,`400 13px ${MONO}`,'#8a9b90');txt('minimum 15 · no automatic trip',40,420,`400 13px ${MONO}`,'#8a9b90')}
+ // AZ-5
+ const az=R(PW-200,300,150,120,10);x.fillStyle=s.az>.5?'#ff3b2f':'#7a1c16';x.fill(az);x.lineWidth=4;x.strokeStyle='#2a0a08';x.stroke(az);txt('AZ-5',PW-125,372,`700 34px ${MONO}`,'#fff','center');txt('AZ-5 · EMERGENCY SHUTDOWN',PW-125,440,`600 11px ${MONO}`,'#c9d6cd','center');
+ if(s.az>.5)cursor(PW-110,370);
+ const L={0:['01:06  POWER REDUCTION STARTED'],1:['14:00  ECCS ISOLATED (TEST PROCEDURE)','14:00  GRID: KEEP SUPPLYING POWER','       TEST DELAYED'],2:['00:28  AUTO REGULATOR · POWER 30 MWt','       WITHDRAWING RODS'],3:['01:00  POWER 200 MWt, STEADY','01:03  EXTRA PUMP ON','01:07  EXTRA PUMP ON'],4:['01:22  READY FOR TEST','       TURBINE STOP VALVES: ARMED'],5:['01:23:04 TEST STARTED · PUMPS RUNNING DOWN','01:23:40 AZ-5 PRESSED'],6:['01:23:43 POWER EXCURSION · >530 MWt','01:24  SEVERE SHOCKS','       RODS STOPPED MOVING']}[m]||[];
+ L.forEach((l,i)=>txt(l,40,486+i*32,`600 15px ${MONO}`,m>=5?HR:'#c9d6cd'));
+ if(m===6){x.save();x.globalAlpha=.25+.2*Math.sin(t*12);x.fillStyle=HR;x.fillRect(0,46,PW,PH-46);x.restore()}
+ if(m===3)cap('Margin? Only after the fact',PW-300,250,280,'#fff','700 18px "Comic Neue"')}
+function chnPlant(s,t,b){const m=s.mode;x.fillStyle='#3a3f4a';x.fillRect(0,0,PW,PH);x.fillStyle=dots('rgba(255,255,255,.06)',9,2);x.fillRect(0,0,PW,PH);
+ if(m===6){glow2(300,300,320);for(let i=0;i<9;i++)burst(80+i*55,240+Math.sin(i)*60,30,80+20*Math.sin(t*5+i),10,i%2?'#ff9a3d':YEL,i+3);sfx('BOOM',300,140,90,-.08,YEL,b.k);
+  for(let i=0;i<10;i++){const f=(t*.4+i/10)%1;puff(120+i*40,200-f*170,20+f*30,.6*(1-f))}cap('Two die that night; 28 more within weeks',30,600,360,'#fff','700 17px "Comic Neue"');return}
+ // reactor block
+ const core=R(110,170,380,340,8);shape(core,'#4a4a4a','rgba(0,0,0,.3)');x.save();x.clip(core);
+ for(let i=0;i<12;i++){const cx=135+i*30;x.fillStyle='#2a2a2a';x.fillRect(cx-8,170,16,340);
+  // coolant: water blue, voids white bubbles
+  x.fillStyle='rgba(80,150,220,.8)';x.fillRect(cx-6,170,12,340);
+  const nb=Math.round(s.void*10);for(let k=0;k<nb;k++){const yy=510-((t*60*(1+s.void)+k*37+i*13)%340);x.fillStyle='#fff';x.beginPath();x.arc(cx+Math.sin(k+i)*2,yy,3+s.void*2,0,7);x.fill()}}
+ // rods
+ for(let i=0;i<6;i++){const cx=150+i*60,ins=1-s.rods;const top=170-260+ins*300;x.fillStyle='#1d1d1d';x.fillRect(cx-7,top,14,260);x.fillStyle='#6b6b6b';x.fillRect(cx-7,top+260,14,90);}
+ x.restore();ink(core,5);
+ txt('RBMK CORE',300,160,'22px Bangers','#fff','center');
+ if(m===5){for(let i=0;i<6;i++){const cx=150+i*60;x.fillStyle='rgba(255,90,40,.55)';x.fillRect(cx-16,440,32,70)}cap('Graphite tips push water out of the bottom first',150,540,320,YEL,'700 17px "Comic Neue"');arrow(300,532,300,486,YEL,6)}
+ if(m===3||m===4)cap('More steam → more reactivity',300,540,280,'#fff','700 18px "Comic Neue"');
+ if(m===2)cap('Xenon builds up; rods come out',40,540,300,'#fff','700 18px "Comic Neue"');
+ // turbine
+ if(m===5||m===4){const tb=E(80,90,40,30);shape(tb,'#bbb');x.save();x.translate(80,90);x.rotate(t*(m===5?2:6));ink(P('M-24 0 L24 0 M0 -18 L0 18'),4);x.restore();txt('TURBINE',80,140,'16px Bangers','#fff','center')}
+ if(b.fix){stamp('RODS REDESIGNED · ABSORBERS ADDED',PW/2,620,YEL,-.04,22)}
+ if(b.sfx==='DROP')sfx('DROP',470,110,44,.08,'#fff',b.k);if(b.sfx==='CLICK')sfx('CLICK',480,110,40,-.1,'#fff',b.k)}
+
+// ---- Maroochy ----
+function marScreen(s,t,b){const m=s.mode;
+ if(m===6){hmi(PW,PH,'TELEMETRY · COMMAND AUTHENTICATION',t);x.fillStyle='#101612';x.fillRect(24,90,PW-48,330);txt('COMMAND LOG',40,120,`600 14px ${MONO}`,G);
+  [['STN 07  PUMP START  · CENTRAL','SIGNED ✓',G],['STN 12  SETPOINT    · CENTRAL','SIGNED ✓',G],['STN 21  ALARM OFF   · UNKNOWN','REJECTED',HR],['STN 21  PUMP STOP   · UNKNOWN','REJECTED',HR]].forEach(([a,v,c],i)=>{txt(a,40,160+i*40,`600 14px ${MONO}`,'#c9d6cd');txt(v,PW-44,160+i*40,`600 14px ${MONO}`,c,'right')});
+  const bl=Math.sin(t*5)>0;x.fillStyle=bl?HR:'#3a1512';x.fillRect(40,340,PW-80,44);txt('ALARM · COMMAND FROM UNKNOWN SOURCE',PW/2,369,`600 15px ${MONO}`,bl?'#111':HR,'center');stamp('CHECK WHO GIVES THE ORDER',PW/2,PH-60,G,-.04,24);return}
+ hmi(PW,PH,'SEWAGE SCADA · PUMPING STATIONS',t);txt('(illustrative)',PW-18,70,`400 12px ${MONO}`,'#5c6b62','right');
+ const q=rng(5),bad=[3,8,13,17,22];for(let i=0;i<24;i++){const c=i%6,r=Math.floor(i/6),a=36+c*90,y=96+r*56;const isBad=s.flt>0&&bad.slice(0,1+Math.round(s.flt)).includes(i);const lost=isBad&&(i%2===0);
+  const box=R(a,y,80,44,4);x.fillStyle='#121815';x.fill(box);x.lineWidth=2;x.strokeStyle=isBad?(Math.sin(t*4+i)>0?AMB:'#5a4a20'):'#2f4a38';x.stroke(box);txt('STN '+String(i+1).padStart(2,'0'),a+8,y+18,`600 12px ${MONO}`,'#8a9b90');txt(lost?'NO COMMS':isBad?'PUMP OFF':'OK',a+8,y+36,`600 13px ${MONO}`,lost?HR:isBad?AMB:G)}
+ x.fillStyle='#101612';x.fillRect(24,334,PW-48,PH-360);txt('EVENT LOG',40,364,`600 14px ${MONO}`,G);
+ const L={0:[['ALL STATIONS REPORTING',G]],1:[['ALL STATIONS REPORTING',G]],2:[['STN 04  PUMP NOT RUNNING (EXPECTED ON)',AMB],['STN 09  COMMS LOST',HR],['        ALARM NOT RECEIVED?',AMB]],3:[['STN 04  PUMP NOT RUNNING',AMB],['STN 14  COMMS LOST',HR],['STN 18  PUMP NOT RUNNING',AMB],['FAULT TICKETS OPEN: MANY',AMB]],4:[['FAULT TICKETS OPEN: MANY',AMB],['STN 14  PUMP NOT RUNNING',AMB],['STN 23  PUMP NOT RUNNING',AMB]],5:[['23 APR  ALARMS DISABLED · 4 STATIONS',HR],['        NOTIFICATIONS STOPPED',HR]]}[m]||[];
+ L.forEach(([l,c],i)=>txt(l,40,400+i*34,`600 15px ${MONO}`,c));
+ if(m===3)cap('Installation faults again?',PW-280,PH-80,250,'#fff','700 18px "Comic Neue"');if(b.sfx==='BZZT')sfx('BZZT',PW-120,330,36,.1,YEL,b.k)}
+function marPlant(s,t,b){const m=s.mode;x.fillStyle='#bfe3f2';x.fillRect(0,0,PW,200);x.fillStyle=dots('rgba(31,111,163,.18)',9,2);x.fillRect(0,0,PW,200);
+ const gr=P('M0 200 Q200 186 360 204 T604 196 L604 672 L0 672 Z');x.fillStyle='#9fcf7c';x.fill(gr);ink(gr,4);
+ // river
+ const rv=P('M0 470 Q160 440 300 470 T604 450 L604 520 Q450 540 300 520 T0 540 Z');x.fillStyle=s.spill>.3?'#7a6a3a':'#5fa8d8';x.fill(rv);ink(rv,3);txt('RIVER',540,500,'18px Bangers',INK,'center');
+ // hotel
+ const ho=R(430,90,130,120,4);shape(ho,'#f4e0c0','rgba(0,0,0,.2)');for(let i=0;i<3;i++)for(let j=0;j<3;j++){x.fillStyle='#7ab';x.fillRect(445+i*40,104+j*32,22,18)}txt('HOTEL',495,226,'16px Bangers',INK,'center');
+ // pumping stations
+ [[90,300],[260,280],[420,330]].forEach(([a,c],i)=>{const st=R(a-36,c-30,72,60,4);shape(st,'#ddd','rgba(0,0,0,.2)');ink(P(`M${a} ${c-30} L${a} ${c-70}`),4);x.fillStyle=RED;x.beginPath();x.arc(a,c-72,5,0,7);x.fill();txt('PUMP STN',a,c+6,'14px Bangers',INK,'center');
+  if(s.spill>.05&&i!==1){x.fillStyle='rgba(110,90,40,.85)';const w=40+90*s.spill;x.beginPath();x.ellipse(a+10,c+56,w,14,0,0,7);x.fill();ink(P(`M${a+20} ${c+30} Q${a+40} ${c+80} ${a+60} 470`),6,'rgba(110,90,40,.85)')}});
+ if(s.spill>.6){x.fillStyle='rgba(110,90,40,.8)';x.beginPath();x.ellipse(495,250,70,10,0,0,7);x.fill();for(let i=0;i<5;i++)puff(80+i*110,240-((t*14+i*20)%40),8,.35)}
+ // car with radio
+ if(s.car>0){const cx=m===5?300:170,cy=610;const car=P(`M${cx-80} ${cy} L${cx-70} ${cy-30} L${cx-30} ${cy-50} L${cx+40} ${cy-50} L${cx+70} ${cy-26} L${cx+90} ${cy} Z`);shape(car,'#e8e8e8','rgba(0,0,0,.25)');[[cx-50,cy],[cx+55,cy]].forEach(([a,c])=>{x.beginPath();x.arc(a,c,16,0,7);x.fillStyle=INK;x.fill()});ink(P(`M${cx+20} ${cy-50} L${cx+30} ${cy-100}`),3);
+  const lp=R(cx-20,cy-44,36,22,3);shape(lp,'#333');txt('LAPTOP',cx,cy-56,'12px Bangers',INK,'center');
+  if(s.rad>.5&&m!==5)for(let k=0;k<3;k++){const r=((t*80+k*40)%120)+10;x.save();x.globalAlpha=1-r/130;ink(P(`M${cx+30-r*.7} ${cy-100-r*.7} A${r} ${r} 0 0 1 ${cx+30+r*.7} ${cy-100-r*.7}`),3,RED);x.restore()}
+  if(m===5){x.fillStyle='#2a4dbf';x.fillRect(cx-210,cy-46,60,40);const lb=Math.sin(t*8)>0;x.fillStyle=lb?'#f33':'#33f';x.fillRect(cx-196,cy-58,32,12);txt('POLICE',cx-180,cy-18,'14px Bangers','#fff','center');sfx('WEE-OO',cx-120,cy-120,36,-.08,YEL,b.k)}
+  if(m===2)cap('A laptop and a radio, somewhere in the shire',240,560,340,'#fff','700 16px "Comic Neue"')}
+ if(m===1){const pr=P('M200 360 L200 420 M200 380 L180 400 M200 380 L220 400');x.beginPath();x.arc(200,345,16,0,7);x.fillStyle='#f0c9a8';x.fill();ink(E(200,345,16,16),3);ink(pr,5);cap('Knows the system; council said no',230,330,280,'#fff','700 17px "Comic Neue"')}
+ if(m===4)sfx('SPLOSH',300,430,48,-.06,'#c9a86a',b.k);
+ if(b.fix){stamp('ACCESS REVOKED · TOOLS RECOVERED',PW/2,620,INK,-.04,22)}}
+
 function hiddenPlant(t){x.fillStyle='#cfc8b6';x.fillRect(0,0,PW,PH);x.fillStyle=dots('rgba(20,20,20,.28)',8,2.2);x.fillRect(0,0,PW,PH);const wob=Math.sin(t*2)*4;x.save();x.translate(PW/2,PH/2-60+wob);x.font='300px Bangers';x.textAlign='center';x.lineWidth=14;x.strokeStyle=INK;x.lineJoin='round';x.fillStyle=INK;x.fillText('?',8,108);x.strokeText('?',0,100);x.fillStyle='#fff';x.fillText('?',0,100);x.restore();cap('Hidden until you make your call.',PW/2-170,PH/2+90,340,YEL,'700 22px "Comic Neue"');cap('The real crew only had the screen.',PW/2-170,PH/2+150,340,'#fff','700 19px "Comic Neue"')}
-const R2={tmi:[tmiScreen,tmiPlant],ukr:[ukrScreen,ukrPlant],bel:[belScreen,belPlant],stx:[stxScreen,stxPlant],apo:[apoScreen,apoPlant],mac:[macScreen,macPlant],gas:[gasScreen,gasPlant]};
+const R2={chn:[chnScreen,chnPlant],mar:[marScreen,marPlant],tmi:[tmiScreen,tmiPlant],ukr:[ukrScreen,ukrPlant],bel:[belScreen,belPlant],stx:[stxScreen,stxPlant],apo:[apoScreen,apoPlant],mac:[macScreen,macPlant],gas:[gasScreen,gasPlant]};
 
 // ================= page state =================
 let ci=0,bi=0,beatT=0,prevS=null,choices={};

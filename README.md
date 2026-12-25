@@ -17,7 +17,7 @@ Live at: **https://clarkngo.github.io/scripted-ot/**
 
 - [`index.html`](index.html) — homepage: explains the four-part module structure and links all ten modules.
 - [`modules/`](modules/) — one HTML page per module (Chernobyl, The China Syndrome, Jurassic Park, Live Free or Die Hard, Mr. Robot, Battlestar Galactica, The Italian Job, Apollo 13, Deepwater Horizon, The Pitt).
-- [`replays/`](replays/) — *Screen vs. Plant*: motion-comic replays of the real incidents in Modules 02, 04, 05, 08, 09 and 10 (TMI-2, Ukraine 2015, Bellingham 1999, Stuxnet, Apollo 13, Macondo, and the 2000 Bellbrook oxygen mix-up). Each shows the operator screen beside the plant, asks the reader to make one call from the screen alone, and ends with how the screen should have read. Linked from those modules and the homepage.
+- [`replays/`](replays/) — *Screen vs. Plant*: motion-comic replays of the real incidents in Modules 01–05 and 08–10 (Chernobyl, TMI-2, Maroochy 2000, Ukraine 2015, Bellingham 1999, Stuxnet, Apollo 13, Macondo, and the 2000 Bellbrook oxygen mix-up). Each shows the operator screen beside the plant, asks the reader to make one call from the screen alone, and ends with how the screen should have read. Linked from those modules and the homepage.
 - [`assets/style.css`](assets/style.css) — shared stylesheet with a light/dark theme (toggle in the header, persisted per-browser).
 - [`assets/theme.js`](assets/theme.js) — drives the theme toggle.
 - [`assets/section-nav.js`](assets/section-nav.js) — highlights the current section in each module's section menu.

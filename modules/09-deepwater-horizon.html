@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module 09 — Deepwater Horizon: SIS/ESD Failure &amp; Alarm Normalization | ScriptedOT</title>
 <meta name="description" content="Deepwater Horizon (2016) grounded in the CSB and National Commission reports on the 2010 Macondo well blowout, mapped to IEC 61511 and ISA-18.2.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScriptedOT">
+<meta property="og:title" content="Module 09 — Deepwater Horizon: SIS/ESD Failure &amp; Alarm Normalization | ScriptedOT">
+<meta property="og:description" content="Deepwater Horizon (2016) grounded in the CSB and National Commission reports on the 2010 Macondo well blowout, mapped to IEC 61511 and ISA-18.2.">
+<meta property="og:url" content="https://clarkngo.github.io/scripted-ot/modules/09-deepwater-horizon.html">
+<meta property="og:image" content="https://clarkngo.github.io/scripted-ot/assets/comics/thumbs/09-deepwater.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>(function(){try{var t=localStorage.getItem('scriptedot-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -15,6 +22,7 @@
     <div class="brand">ScriptedOT <span>// cyber-physical training modules</span></div>
     <nav class="site-nav">
       <a href="../index.html">Index</a>
+      <a href="../replays/">Replays</a>
       <a class="gh-stars" href="https://github.com/clarkngo/scripted-ot" target="_blank" rel="noopener">
         <span>GitHub</span><span class="gh-count" hidden><svg class="gh-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.3l-4.5 2.4.9-5L.8 6.2l5-.7z"/></svg><span class="gh-n"></span></span>
       </a>
@@ -159,7 +167,7 @@
         <tr>
           <td>Failsafe Behavior</td>
           <td>The BOP fails to seal the well despite manual and automatic activation attempts.</td>
-          <td>CSB found the blind shear ram failed to fully seal the wellbore, partly because the drill pipe had buckled off-center under well-flow forces before shear activation — outside the BOP's tested design envelope — and the deadman/autoshear system did not activate as intended due to a low-voltage/dead-battery condition in one control pod.</td>
+          <td>CSB found the drill pipe buckled off-center inside the BOP in the first minutes of the blowout, outside the blind shear ram's effective reach. The blue control pod was disabled by a miswiring and a drained battery; the yellow pod had a different miswiring and battery fault that happened to cancel out, and it likely did fire the blind shear ram — which punctured the off-center pipe instead of sealing the well.</td>
         </tr>
       </tbody>
     </table>
@@ -183,7 +191,7 @@
       </thead>
       <tbody>
         <tr><td>Negative-pressure test — drill pipe</td><td>Bleeds to and holds at 0 psi</td><td>Any non-zero sustained reading is a well-control indicator</td><td>~1,400 psi observed, incorrectly attributed to a "bladder effect"</td></tr>
-        <tr><td>Mud pit volume</td><td>Stable during a static well condition</td><td>Any unexplained rise flags a possible kick</td><td>Increased by several barrels over the ~40-minute pre-explosion window, unrecognized</td></tr>
+        <tr><td>Mud pit volume</td><td>Stable during a static well condition</td><td>Any unexplained rise flags a possible kick</td><td>Signs of flow in the return and drill-pipe pressure data went unrecognized for roughly 40–50 minutes, while returns were being sent to a supply vessel instead of the monitored pits</td></tr>
       </tbody>
     </table>
     </div>

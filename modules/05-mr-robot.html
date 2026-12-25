@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module 05 — Mr. Robot: BAS Exploitation &amp; Physical Process Damage | ScriptedOT</title>
-<meta name="description" content="Mr. Robot S3E5/E6 grounded in Stuxnet and a real 2013 BACnet building-automation exploit, mapped to IEC 62443 component authentication requirements.">
+<meta name="description" content="Mr. Robot S3E5/E6 grounded in Stuxnet and the 2013 Google Wharf 7 building-management exposure, mapped to IEC 62443 component authentication requirements.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScriptedOT">
+<meta property="og:title" content="Module 05 — Mr. Robot: BAS Exploitation &amp; Physical Process Damage | ScriptedOT">
+<meta property="og:description" content="Mr. Robot S3E5/E6 grounded in Stuxnet and the 2013 Google Wharf 7 building-management exposure, mapped to IEC 62443 component authentication requirements.">
+<meta property="og:url" content="https://clarkngo.github.io/scripted-ot/modules/05-mr-robot.html">
+<meta property="og:image" content="https://clarkngo.github.io/scripted-ot/assets/comics/thumbs/05-mr-robot.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>(function(){try{var t=localStorage.getItem('scriptedot-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -15,6 +22,7 @@
     <div class="brand">ScriptedOT <span>// cyber-physical training modules</span></div>
     <nav class="site-nav">
       <a href="../index.html">Index</a>
+      <a href="../replays/">Replays</a>
       <a class="gh-stars" href="https://github.com/clarkngo/scripted-ot" target="_blank" rel="noopener">
         <span>GitHub</span><span class="gh-count" hidden><svg class="gh-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.3l-4.5 2.4.9-5L.8 6.2l5-.7z"/></svg><span class="gh-n"></span></span>
       </a>
@@ -36,8 +44,8 @@
   <dl class="module-facts">
     <div><dt>Focus</dt><dd>BAS Exploitation &amp; Physical Process Damage via Logic Manipulation</dd></div>
     <div><dt>Source</dt><dd>Mr. Robot, "eps3.4_runtime-error.r00" &amp; "eps3.5_kill-pr0cess.inc" (USA Network, 2017)</dd></div>
-    <div><dt>Real case</dt><dd>Stuxnet (2010); BACnet HVAC exploit, Google Sydney office, 2013</dd></div>
-    <div><dt>RCA ref</dt><dd>Symantec Stuxnet Dossier; Billy Rios BACnet disclosure (2013)</dd></div>
+    <div><dt>Real case</dt><dd>Stuxnet (2010); Google Wharf 7 building management system exposure, Sydney, 2013</dd></div>
+    <div><dt>RCA ref</dt><dd>Symantec Stuxnet Dossier; Cylance (Rios &amp; McCorkle) disclosure (2013)</dd></div>
   </dl>
 
   <nav class="section-nav" aria-label="Sections in this module">
@@ -56,11 +64,11 @@
 
     <h3 class="sub">Dialogue Extract</h3>
     <div class="quote-block">
-      "We're not just deleting the backups. We're going to make sure they can never be recovered."
-      <span class="who">— paraphrased from the fsociety team's plan to destroy E Corp's backup facility</span>
+      "If the paper records burn, E Corp can never rebuild what Five/Nine erased."
+      <span class="who">— paraphrase of the Stage 2 premise, not a line from the series</span>
     </div>
     <div class="note">
-      The scene: fsociety combines a physical breach of a backup data facility with cyber manipulation of the UPS battery management system to force overcharging, while tampering with HVAC and fire-suppression building automation, aiming to destroy backup tape archives and cripple the target's financial resiliency. Comic strip below is an original educational parody of the scene beats — not frames from the series.
+      The scene: in Season 3 the Dark Army's "Stage 2" plan pushes malicious firmware to the UPS battery backup systems in E Corp buildings, so the batteries can be driven to fail and the buildings destroyed, along with the paper records E Corp is using to rebuild after the Five/Nine hack. Elliot races to stop the firmware push in one building, while 71 other E Corp buildings are destroyed. (The physical-plus-HVAC attack on a backup data facility, Steel Mountain, is a separate Season 1 storyline.) Comic strip below is an original educational parody of the scene beats — not frames from the series.
     </div>
 
     <h3 class="sub">Scene Visual — Comic Strip</h3>
@@ -73,13 +81,14 @@
 
     <h3 class="sub">Dramatis Personae → OT Mapping</h3>
     <ul class="mapping-list">
-      <li><span class="fict">Elliot Alderson / fsociety</span><span class="arrow">→</span><span class="real">Red Team / Advanced Persistent Threat conducting a blended physical-and-cyber operation</span></li>
+      <li><span class="fict">The Dark Army</span><span class="arrow">→</span><span class="real">Advanced Persistent Threat using a malicious firmware update to turn a safety-relevant device into the weapon</span></li>
+      <li><span class="fict">Elliot Alderson</span><span class="arrow">→</span><span class="real">Defender / incident responder racing to stop a firmware push already under way</span></li>
       <li><span class="fict">Dominique DiPierro (FBI)</span><span class="arrow">→</span><span class="real">Incident Response / Law Enforcement Liaison investigating the attack after the fact</span></li>
       <li><span class="fict">Facility engineers (background)</span><span class="arrow">→</span><span class="real">Facility / BAS Operations staff responsible for power and environmental systems</span></li>
     </ul>
 
     <h3 class="sub">Diegetic Failure Mode</h3>
-    <p>An operation blends a physical intrusion (installing rogue devices) with a cyber override of the UPS charge controller to force battery overcharging — a thermal runaway risk — while separately manipulating HVAC and fire-suppression building automation, all aimed at physically destroying backup infrastructure that the target's business continuity depends on.</p>
+    <p>Malicious firmware pushed to UPS battery backup systems overrides their charge control so the batteries can be driven into thermal runaway — turning a device installed for resilience into the means of physically destroying the records and buildings the target's recovery depends on.</p>
   </section>
 
   <!-- SECTION 2 -->
@@ -122,14 +131,14 @@
     <h3 class="sub">Plant Visual — Comic Strip</h3>
     <div class="scene-visual">
       <figure class="comic-figure">
-        <img class="comic-img" src="../assets/comics/s3-05-mr-robot.png" alt="Four-panel comic of Stuxnet PLC deception and BACnet exposure" width="1600" height="900" loading="lazy">
-        <figcaption class="visual-caption">COMIC · The Plant — Stuxnet + exposed BACnet (original educational strip)</figcaption>
+        <img class="comic-img" src="../assets/comics/s3-05-mr-robot.png" alt="Four-panel comic of Stuxnet PLC deception and an exposed building management system" width="1600" height="900" loading="lazy">
+        <figcaption class="visual-caption">COMIC · The Plant — Stuxnet + exposed building controls (original educational strip)</figcaption>
       </figure>
     </div>
 
 
     <h3 class="sub">Real-World Incident Precedent</h3>
-    <p>Two real cases ground this module. <strong>Stuxnet (discovered 2010)</strong> is the definitive case of PLC logic manipulation causing physical damage: malware reprogrammed Siemens S7-300 controllers to intermittently over-speed uranium enrichment centrifuges while feeding pre-recorded "normal" telemetry back to the operator HMI, so the physical sabotage remained invisible to plant staff for an extended period. Separately, security researcher <strong>Billy Rios's 2013 disclosure</strong> demonstrated that a Google office building in Sydney, Australia had its HVAC building-automation system exposed to the internet via an unauthenticated BACnet/IP gateway, allowing direct external access to building controls with no login required.</p>
+    <p>Two real cases ground this module. <strong>Stuxnet (discovered 2010)</strong> is the definitive case of PLC logic manipulation causing physical damage: malware reprogrammed Siemens S7-300 controllers to intermittently over-speed uranium enrichment centrifuges while feeding pre-recorded "normal" telemetry back to the operator HMI, so the physical sabotage remained invisible to plant staff for an extended period. Separately, in 2013 Cylance researchers <strong>Billy Rios and Terry McCorkle</strong> found that the building management system at Google's Wharf 7 office in Sydney — a Tridium Niagara AX system reachable from the internet — ran an out-of-date, unpatched version with a known flaw that let them obtain the administrator password and reach the building's controls.</p>
 
     <a class="replay-link" href="../replays/#stx">
       <span class="replay-tag">Interactive replay</span>
@@ -146,8 +155,8 @@
       <tbody>
         <tr>
           <td>Failure Vector</td>
-          <td>A single blended operation executes both the charge-controller override and HVAC/fire tampering within one coordinated event.</td>
-          <td>Stuxnet required a multi-stage supply-chain intrusion (USB-borne, then network propagation) reprogramming PLC logic over months; the 2013 BACnet case required only an unauthenticated internet-exposed gateway with no privileged access needed at all.</td>
+          <td>A single coordinated firmware push turns UPS systems in many buildings into weapons at once.</td>
+          <td>Stuxnet required a multi-stage supply-chain intrusion (USB-borne, then network propagation) reprogramming PLC logic over months; the 2013 Wharf 7 case required only an internet-exposed, unpatched building management system whose known flaw gave up the administrator password.</td>
         </tr>
         <tr>
           <td>Time to Impact</td>
@@ -170,7 +179,7 @@
 
     <h3 class="sub">Root-Cause Analysis (RCA)</h3>
     <span class="rca-tag">Classification: Network/Cyber</span>
-    <p>Both grounding cases are Network/Cyber failures: Stuxnet via air-gap bypass and telemetry spoofing to the HMI; the BACnet case via an unauthenticated, internet-exposed building-protocol gateway — a design and configuration gap corresponding to a failure of IEC 62443 SR 1.1/1.2 access control requirements.</p>
+    <p>Both grounding cases are Network/Cyber failures: Stuxnet via air-gap bypass and telemetry spoofing to the HMI; the Wharf 7 case via an internet-exposed, unpatched building management system with a credential-disclosure flaw — a design and configuration gap corresponding to a failure of IEC 62443 SR 1.1/1.2 access control requirements.</p>
   </section>
 
   <!-- SECTION 4 -->
@@ -185,7 +194,7 @@
         <tr><th>Parameter</th><th>Normal / Baseline</th><th>Trip Threshold</th><th>Condition at Incident</th></tr>
       </thead>
       <tbody>
-        <tr><td>UPS battery cell voltage (VRLA float)</td><td>~2.27 V/cell</td><td>Thermal runaway risk above ~50–60°C cell temperature without charge-current cutback</td><td>Depicted overcharge scenario removes the automatic cutback, driving temperature past safe limits</td></tr>
+        <tr><td>UPS battery cell voltage (VRLA float)</td><td>~2.27 V/cell</td><td>Thermal runaway risk above ~50–60°C cell temperature without charge-current cutback</td><td>Depicted firmware attack removes the automatic cutback, driving temperature past safe limits</td></tr>
         <tr><td>Data hall temperature</td><td>18–27°C (ASHRAE recommended band)</td><td>Alarm above ~30°C</td><td>HVAC tampering depicted as disabling normal thermal control</td></tr>
         <tr><td>Centrifuge rotor speed (Stuxnet analog)</td><td>~1,064 Hz nominal</td><td>Over-speed protection trip at a defined upper limit</td><td>Briefly driven to ~1,410 Hz and cycled down to ~2 Hz, per the Symantec dossier — outside safe mechanical limits but within the range that avoided triggering the trip</td></tr>
       </tbody>
@@ -194,7 +203,7 @@
 
     <h3 class="sub">Mitigation / Recovery Protocol</h3>
     <ol class="runbook">
-      <li><strong>Authenticate and segment BAS gateways:</strong> no internet-facing BACnet/Modbus building controller without VPN and multi-factor authentication, segmented from general IT — directly addresses the 2013 BACnet gateway exposure pattern.</li>
+      <li><strong>Authenticate and segment BAS gateways:</strong> no internet-facing BACnet/Modbus building controller without VPN and multi-factor authentication, segmented from general IT — and patch it promptly — directly addresses the 2013 Wharf 7 exposure pattern.</li>
       <li><strong>Independent hardwired protection:</strong> thermal/overcurrent protection on battery strings that cannot be overridden by a network-issued setpoint change.</li>
       <li><strong>HMI/telemetry integrity validation:</strong> cross-check reported process values against an independent, out-of-band sensor path to catch spoofed "normal" readings — the specific gap Stuxnet exploited.</li>
       <li><strong>Physical access control &amp; device inventory:</strong> maintain asset inventory and port security at backup/DR facilities to close the physical-installation pathway the operation depended on.</li>
@@ -203,7 +212,7 @@
 
     <h3 class="sub">Standards Reference</h3>
     <div class="std-refs">
-      <div class="std-ref"><span class="clause">IEC 62443-4-2</span> — <span class="desc">component-level authentication requirements for controllers and gateways, directly applicable to the exposed BACnet gateway case.</span></div>
+      <div class="std-ref"><span class="clause">IEC 62443-4-2</span> — <span class="desc">component-level authentication requirements for controllers and gateways, directly applicable to the exposed Wharf 7 building management system.</span></div>
       <div class="std-ref"><span class="clause">IEC 62443-3-3, SR 1.1–1.2</span> — <span class="desc">access control requirements for supervisory and field-device communication.</span></div>
       <div class="std-ref"><span class="clause">NIST SP 800-82 Rev. 3</span> — <span class="desc">building automation system security guidance.</span></div>
       <div class="std-ref"><span class="clause">NFPA 76</span> — <span class="desc">fire protection standard for telecommunications/data facilities, referenced as a facility-specific complement to the cyber controls above.</span></div>

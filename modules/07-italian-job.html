@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module 07 — The Italian Job: Traffic Master-Station Compromise | ScriptedOT</title>
-<meta name="description" content="The Italian Job (2003) grounded in the 2006 Los Angeles traffic signal sabotage, mapped to NTCIP, access-revocation controls, and NIST SP 800-82.">
+<meta name="description" content="The Italian Job (2003) grounded in the 2006 Los Angeles traffic signal sabotage, mapped to NTCIP, privileged-account controls, and NIST SP 800-82.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScriptedOT">
+<meta property="og:title" content="Module 07 — The Italian Job: Traffic Master-Station Compromise | ScriptedOT">
+<meta property="og:description" content="The Italian Job (2003) grounded in the 2006 Los Angeles traffic signal sabotage, mapped to NTCIP, privileged-account controls, and NIST SP 800-82.">
+<meta property="og:url" content="https://clarkngo.github.io/scripted-ot/modules/07-italian-job.html">
+<meta property="og:image" content="https://clarkngo.github.io/scripted-ot/assets/comics/thumbs/07-italian-job.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>(function(){try{var t=localStorage.getItem('scriptedot-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -15,6 +22,7 @@
     <div class="brand">ScriptedOT <span>// cyber-physical training modules</span></div>
     <nav class="site-nav">
       <a href="../index.html">Index</a>
+      <a href="../replays/">Replays</a>
       <a class="gh-stars" href="https://github.com/clarkngo/scripted-ot" target="_blank" rel="noopener">
         <span>GitHub</span><span class="gh-count" hidden><svg class="gh-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.3l-4.5 2.4.9-5L.8 6.2l5-.7z"/></svg><span class="gh-n"></span></span>
       </a>
@@ -37,7 +45,7 @@
     <div><dt>Focus</dt><dd>Master-Station Compromise &amp; Field-Controller Command Spoofing</dd></div>
     <div><dt>Source</dt><dd>The Italian Job (Paramount Pictures, 2003)</dd></div>
     <div><dt>Real case</dt><dd>Los Angeles Traffic Signal Sabotage, 2006-08</dd></div>
-    <div><dt>RCA ref</dt><dd>LA City Attorney prosecution records; press coverage of People v. Patel/Murillo</dd></div>
+    <div><dt>RCA ref</dt><dd>Los Angeles County charges (Jan 2007) and guilty pleas (Nov 2008); press coverage</dd></div>
   </dl>
 
   <nav class="section-nav" aria-label="Sections in this module">
@@ -125,7 +133,7 @@
 
 
     <h3 class="sub">Real-World Incident Precedent</h3>
-    <p>In August 2006, two Los Angeles city traffic engineers, Kartik Patel and Gabriel Murillo, used their legitimate system access — before it was revoked, exploiting a delay in the termination process during a labor dispute — to reprogram signal controllers at four major intersections, locking specific approaches on maximum red-light delay. The resulting gridlock persisted for four days before the sabotage was traced and corrected, and both engineers were later prosecuted.</p>
+    <p>In August 2006, two Los Angeles city traffic engineers, Kartik Patel and Gabriel Murillo, accessed the city's traffic control system hours before a union job action. Management had moved to lock engineers out ahead of the action; prosecutors said the pair used a supervisor's credentials. They reprogrammed the signal control boxes at four major intersections (including Sky Way at LAX and 1st and Alameda) to cause long red-light delays, and locked them so the city could not fix them remotely. It took four days to return the signals to normal. No accidents were attributed to it. Both pleaded guilty in November 2008 to a felony count of illegally accessing a city computer.</p>
 
     <h3 class="sub">Cinematic vs. Reality Matrix</h3>
     <div class="table-scroll">
@@ -137,22 +145,22 @@
         <tr>
           <td>Failure Vector</td>
           <td>A remote hacker with no privileged insider status penetrates ATSAC's live system in real time to manipulate signals citywide.</td>
-          <td>LA 2006: two city traffic engineers used their own legitimate, not-yet-revoked system access to directly reprogram specific intersection controllers.</td>
+          <td>LA 2006: two city traffic engineers with deep system knowledge used a supervisor's credentials, after management moved to lock engineers out, to reprogram specific intersection controllers.</td>
         </tr>
         <tr>
           <td>Time to Impact</td>
           <td>Traffic pattern changes appear instantaneously and precisely choreographed across many intersections during a live chase.</td>
-          <td>The LA sabotage caused persistent red-light delays lasting four days before detection and correction — a static configuration change, not a real-time dynamic manipulation.</td>
+          <td>The LA sabotage was a static configuration change, not real-time manipulation, and it took four days to get the signals back to normal.</td>
         </tr>
         <tr>
           <td>Operator Visibility</td>
           <td>TMC staff are shown as generally unaware their system is being externally puppeted.</td>
-          <td>LA operators noticed unusual congestion complaints from the public but took time to trace it to deliberate reprogramming, since the changes were made through what looked like legitimate configuration access.</td>
+          <td>The changes arrived through valid credentials on the city's own system, so they looked like legitimate configuration access rather than an outside intrusion.</td>
         </tr>
         <tr>
           <td>Failsafe Behavior</td>
           <td>No meaningful protective response is depicted; the system does exactly what the hacker commands.</td>
-          <td>Once identified, the city restored standard timing plans from a backed-up configuration baseline relatively quickly — illustrating the value of configuration versioning and rollback capability.</td>
+          <td>The controllers had been reprogrammed so the city could not fix them remotely; restoring normal operation took four days — illustrating the value of configuration baselines and a tested rollback path.</td>
         </tr>
       </tbody>
     </table>
@@ -160,7 +168,7 @@
 
     <h3 class="sub">Root-Cause Analysis (RCA)</h3>
     <span class="rca-tag">Classification: Network/Cyber (Insider Access Control Failure)</span>
-    <p>Both cases fundamentally rely on privileged access rather than a pure network-based command injection. The specific gap was inadequate access-revocation timing and no authorization boundary separating planning-level access from live field-controller write access.</p>
+    <p>Both cases fundamentally rely on privileged access rather than a pure network-based command injection. The specific gap was shared or stealable supervisor credentials and no authorization boundary separating planning-level access from live field-controller write access, so a lockout of individual accounts did not lock the insiders out.</p>
   </section>
 
   <!-- SECTION 4 -->
@@ -183,7 +191,7 @@
 
     <h3 class="sub">Mitigation / Recovery Protocol</h3>
     <ol class="runbook">
-      <li><strong>Immediate access revocation tied to HR events:</strong> no lag between a termination or role-change action and system access removal — the specific documented gap in the 2006 case.</li>
+      <li><strong>Privileged-credential control tied to HR and labor events:</strong> individual, non-shared supervisor accounts with MFA, rotated whenever access is restricted — a lockout of engineers' own accounts did not stop the use of a supervisor's credentials in 2006.</li>
       <li><strong>Role-based access control:</strong> separate "view/monitor" privileges from "write timing plan" privileges, with all field-controller configuration changes logged and attributed.</li>
       <li><strong>Configuration baseline versioning and automatic rollback:</strong> enable rapid restoration of signal timing plans once tampering is detected.</li>
       <li><strong>Anomaly detection on sustained non-standard signal states:</strong> flag any approach held at maximum red far longer than any legitimate timing plan permits.</li>
@@ -192,9 +200,9 @@
 
     <h3 class="sub">Standards Reference</h3>
     <div class="std-refs">
-      <div class="std-ref"><span class="clause">NIST SP 800-82 Rev. 3</span> — <span class="desc">access control guidance for ICS/ITS environments, applicable to the insider access-revocation gap.</span></div>
+      <div class="std-ref"><span class="clause">NIST SP 800-82 Rev. 3</span> — <span class="desc">access control guidance for ICS/ITS environments, applicable to the insider privileged-credential gap.</span></div>
       <div class="std-ref"><span class="clause">IEC 62443-3-3, SR 2.1</span> — <span class="desc">use control and account management requirements.</span></div>
-      <div class="std-ref"><span class="clause">IEC 62443-2-1</span> — <span class="desc">personnel security and access-revocation procedures.</span></div>
+      <div class="std-ref"><span class="clause">IEC 62443-2-1</span> — <span class="desc">personnel security, privileged-account and access-revocation procedures.</span></div>
       <div class="std-ref"><span class="clause">NTCIP 9001</span> — <span class="desc">interoperability guide, referenced for context on legacy authentication gaps in municipal traffic systems.</span></div>
     </div>
   </section>
