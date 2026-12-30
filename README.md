@@ -13,6 +13,8 @@ Live at: **https://clarkngo.github.io/scripted-ot/**
 
 [Shadow theater of incidents](https://clarkngo.github.io/animation-styles/shadow-theater/) retells Ukraine 2015, Stuxnet, NotPetya at Maersk and Colonial Pipeline as narrated shadow-puppet plays. It lives in the animation-styles repo; the motion-comic replays in `replays/` started there too.
 
+[Alarm Fatigue](https://clarkngo.github.io/animation-styles/kinetic-type/) turns Module 10's alarm-fatigue figures, and Three Mile Island's alarm flood from Module 02, into kinetic typography, then has you work a 20-second shift before and after alarm rationalization.
+
 ## What's in it
 
 - [`index.html`](index.html) — homepage: explains the four-part module structure and links all ten modules.
